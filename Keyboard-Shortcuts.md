@@ -18,7 +18,7 @@ Pressing one of the following buttons while selecting items on the menus with se
 * **arrowkeys** (left/right) : Change frame (if shift is down, frames are changed in steps of 5).
 * **arrowkeys** (up/down) : Change window size up or down (shift + uparrow maximizes window, shift + downarrow restores to original size).
 * **alt+arrowkeys** : pan image when image is zoomed in on. 
-* **1-4** : Switch to display channel number
+* **1-4** : Switch to display individual channel by channel number
 * **0** : Switch to display all channels
 * **alt + 1-4** : Toggle channel number on/off
 * **shift+1-4** : Zoom in to quadrant 1-4 of the image
