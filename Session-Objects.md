@@ -1,4 +1,4 @@
-## Properties:
+## Properties
 *  **`subjectID`** Id of subject (animal) for the session
 *  **`sessionID`** Unique session id
 *  **`Date`** Date of the experiment
@@ -9,7 +9,7 @@
 
 Additionally, any table variable which is created in the Nansen app will also be added to the properties of the session object.
 
-## Methods:
+## Methods
 
 **getSessionFolder** : Get session folder for a given dataLocationName
 
