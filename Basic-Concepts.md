@@ -1,4 +1,4 @@
-Most of the data management and organization in Nansen relies on the concepts listed in the sections below. The following image shows a test project with multiple sessions as it appears in the Nansen App. The user can select sessions in the app and run different methods and community toolboxes on their data. By implementing [DataLocationModels](##DataLocations) and [VariableModels](##Variables), Nansen can run these methods and toolboxes regardless of how the data is saved and organised on the file system.
+Most of the data management and organization in Nansen relies on the concepts listed in the sections below. The following image shows a test project with multiple sessions as it appears in the Nansen App. The user can select sessions in the app and run different methods and community toolboxes on their data. By implementing [DataLocationModels](#Data-Locations) and [VariableModels](#Variables), Nansen can run these methods and toolboxes regardless of how the data is saved and organised on the file system.
 
 <img src="https://github.com/ehennestad/ehennestad.github.io/blob/main/images/nansen.png?raw=true" alt="Nansen App" width="100%"/>
 
