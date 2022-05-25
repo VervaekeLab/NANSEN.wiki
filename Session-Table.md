@@ -7,5 +7,8 @@ You can customize views using filters for session metadata listed under each of 
 ## Creating new table variables
 text coming...
 
+## Creating session subgroups
+text coming...
+
 ## Hiding columns
 Right click the column header and select **Hide this column**. To get make the row visible again, right click in the table header and select **Column Settings...**
