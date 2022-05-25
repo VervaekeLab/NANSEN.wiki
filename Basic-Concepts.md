@@ -1,0 +1,28 @@
+Most of the data management and organization in Nansen relies on the concepts listed below. 
+
+## Projects
+A user creates one or several projects to manage collections of experimental sessions. An experimental session is defined as one continuous recording of data from a single or multiple recording modalities. A project should ideally consist of a fairly homogeneous set of sessions, i.e same type of recording modalities and similar protocols used, but in the end it is up to the user to decide how to organize a project. To manage projects, run `nansen.ProjectManager`
+
+The name of the project will be used to create a namespace (or [package folder](https://www.mathworks.com/help/matlab/matlab_oop/scoping-classes-with-packages.html)) in Matlab, so it is required that the name is a valid variable name (i.e consist of letters and underscores) and recommended that its short and concise. 
+
+The users can create their own table variables and session methods (more on this below) and these will be added to the namespace. In this way, session methods and table variables can be adapted to meet project-specific demands, while also retaining the same names across projects.
+
+## Data Locations
+A typical experiment might include data from different recording systems as well as different stages of processing. Each of these constitutes a **Data Location**. For example, when doing two-photon experiments, one computer is typically dedicated to the image acquisition whereas another computer is controlling the behavioural setup and recording behavior-related variables. These would be represented as different data locations, i.e "Rawdata_twophoton" and "Rawdata_behavior". 
+
+In Nansen, the user will use the `nansen.setup` application to create a DataLocationModel for each project. The DataLocationModel is configured so that Nansen can locate folders containing session data (session folders) from all the different Data Locations and match them to specific sessions. This includes specifying the root directory where data is located, as well as the subfolder organization of data. Once a DataLocationModel is properly configured, all the session folders from different Data Locations are accessible from a `Session` object (more about session objects below).
+
+## Variables
+Each data location contains different files and file types containing data from the experiment. In order to work with all the data efficiently, Nansen needs to know which data **variables** are found in which files and how to open these files (since very often, file formats are custom and specific to a recording apparatus). Therefore, the user has to configure a VariableModel. 
+
+The VariableModel maps a file (or a set of files) to a data variable and contains instructions of how to read and write data from the file. For example, different two-photon microscopes saves data differently, but all of them can generate a two-photon timeseries video. When working with data in Nansen, we should treat this type of data as a specific variable, e.g "TwoPhotonSeries" and this variable should look the same no matter which recording system was used to create it. ScanImage saves data to tiff stacks, SciScan saves data to binary files, PrairieView saves data to individual tiff files, etc. In order to load these data to a "TwoPhotonSeries" variable, custom file adapters are used (and specified in the VariableModel). Nansen already contains many file adapters for opening two-photon data, and and furthermore contains instructions for how to create user-defined file adapters.
+
+In practice, this means that opening a TwoPhotonSeries in for any session, regardless of which recording system is used, the following command is used: twoPhotonSeries = sessionObject.Data.TwoPhotonSeries. 
+
+Some data variables are predefined in Nansen, e.g variables related to two-photon data, rois and extracted fluorescence series, but the user can easily add any experimental files as custom **Variables**. Custom file adapters (m-files) can be dragged and dropped into Nansen, and a hopeful scenario is that users can share file adapters and thereby spend less time writing custom code to load data into their specific pipelines, but instead write session methods for working on standardised data variables.
+
+## Session table and `Session` objects
+Once a DataLocationModel is created, Nansen can detect folders with experimental data from sessions and create a table of sessions. Each session is represented using a `Session` object. All the variables that are specified in the VariableModel is then accessible on a `Data` property of the session object. 
+
+In the nansen app, all sessions are listed in a session table, where the user can sort sessions or filter sessions according to different criteria. Sessions can also be added to collections, which is useful when working with a subset of sessions. The user can also create custom table (or session info) variables which are added to the table. These table variables can either get their values from manual inputs, or the user can write custom functions for retrieving values that are session specific. Furthermore, custom table variables (m-files) can easily be shared with others and included to projects.
+ 
