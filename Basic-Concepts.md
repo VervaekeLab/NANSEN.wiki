@@ -24,5 +24,10 @@ Some data variables are predefined in Nansen, e.g variables related to two-photo
 ## Session table and `Session` objects
 Once a DataLocationModel is created, Nansen can detect folders with experimental data from sessions and create a table of sessions. Each session is represented using a `Session` object. All the variables that are specified in the VariableModel is then accessible on a `Data` property of the session object. 
 
-In the nansen app, all sessions are listed in a session table, where the user can sort sessions or filter sessions according to different criteria. Sessions can also be added to collections, which is useful when working with a subset of sessions. The user can also create custom table (or session info) variables which are added to the table. These table variables can either get their values from manual inputs, or the user can write custom functions for retrieving values that are session specific. Furthermore, custom table variables (m-files) can easily be shared with others and included to projects.
+In the nansen app, all sessions are listed in a session table, where the user can sort sessions or filter sessions according to different criteria. Sessions can also be added to collections, which is useful when working with a subset of sessions. The user can also create custom table (or session info) variables which are added to the table. These **table variables** can either get their values from manual inputs, or the user can write custom functions for retrieving values that are session specific. Furthermore, custom table variables (m-files) can easily be shared with others and included to projects.
+
+Also, the session table provides an interface to running processing / analysis methods on sessions and building processing pipelines. Nansen comes with many methods for processing two photon data, and these can be combined into custom pipelines. The user can select sessions in the app and run methods or pipelines for these sessions. The user can also create custom **session methods** which is instantly integrated into the app and can be shared across projects and with other users.
+
+
+
  
