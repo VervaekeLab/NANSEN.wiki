@@ -1,4 +1,7 @@
-Most of the data management and organization in Nansen relies on the concepts listed below. 
+Most of the data management and organization in Nansen relies on the concepts listed in the sections below. The following image shows a test project with multiple sessions as it appears in the Nansen App. The user can select sessions in the app and run different methods and community toolboxes on their data. By implementing [DataLocationModels](##DataLocations) and [VariableModels](##Variables), Nansen can run these methods and toolboxes regardless of how the data is saved and organised on the file system.
+
+<img src="https://github.com/ehennestad/ehennestad.github.io/blob/main/images/nansen.png?raw=true" alt="Nansen App" width="100%"/>
+
 
 ## Projects
 A user creates one or several projects to manage collections of experimental sessions. An experimental session is defined as one continuous recording of data from a single or multiple recording modalities. A project should ideally consist of a fairly homogeneous set of sessions, i.e same type of recording modalities and similar protocols used, but in the end it is up to the user to decide how to organize a project. To manage projects, run `nansen.ProjectManager`
