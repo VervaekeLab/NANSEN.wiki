@@ -4,7 +4,7 @@ Most of the data management and organization in Nansen relies on the concepts li
 
 
 ## Projects
-A user creates one or several projects to manage collections of experimental sessions. An experimental session is defined as one continuous recording of data from a single or multiple recording modalities. A project should ideally consist of a fairly homogeneous set of sessions, i.e same type of recording modalities and similar protocols used, but in the end it is up to the user to decide how to organize a project. To manage projects, run `nansen.ProjectManager`
+A user creates one or several projects to manage collections of experimental sessions. An experimental session is defined as one continuous recording of data from a single or multiple recording systems. A project should ideally consist of a fairly homogeneous set of sessions, i.e same type of recordings and similar protocols used, but in the end it is up to the user to decide how to organize a project. To manage projects, run `nansen.ProjectManager`
 
 The name of the project will be used to create a namespace (or [package folder](https://www.mathworks.com/help/matlab/matlab_oop/scoping-classes-with-packages.html)) in Matlab, so it is required that the name is a valid variable name (i.e consist of letters and underscores) and recommended that its short and concise. 
 
