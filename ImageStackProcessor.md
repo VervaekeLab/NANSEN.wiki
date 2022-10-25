@@ -14,6 +14,16 @@ Some implementations (subclasses) in NANSEN include:
 
 ## Diagram showing the hierarchy of classes
 
+This diagram shows an example of the class hierarchy for the flowreg wrapper for motion correction. Each class in the hierarchy has a specialized purpose.
+* HasOptions : Provide an options manager for an algorithm/method, so that a user can create and save customized options sets.
+* HasSubSteps : Provide display information about each processing step for an algorithm/method that has multiple steps.
+* ToolboxWrapper : Not implemented yet, but the intention is to collect everything which is common for different toolbox wrappers in this class.
+* DataMethod : Responsible for loading and saving data for an algorithm/method to files.
+* ImageStackProcessor : Handles chunking and iteration when doing processing on an ImageStack.
+* MotionCorrection : General motion correction steps for a two-photon recording.
+* flowreg.Processor : Implements steps that are specific for Flow-Registration.
+
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://user-images.githubusercontent.com/17237719/197888943-20f57c29-bc85-4352-97f3-09e608809155.png">
   <source media="(prefers-color-scheme: light)" srcset="https://user-images.githubusercontent.com/17237719/197883977-fcf70240-b460-4b3f-87b3-ae1c4430ee38.png">
