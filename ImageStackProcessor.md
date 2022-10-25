@@ -12,3 +12,13 @@ Some implementations (subclasses) in NANSEN include:
 * `nansen.wrapper.normcorre.Processor` Class for running [NoRMCorre](https://github.com/flatironinstitute/NoRMCorre) (motion correction)
 * `nansen.wrapper.extract.Processor` Class for running [EXTRACT](https://github.com/schnitzer-lab/EXTRACT-public) (roi segmentation)
 
+## Diagram showing the hierarchy of classes
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://user-images.githubusercontent.com/17237719/197884155-540ed337-4326-4239-9305-8a51df5773b0.png">
+  <source media="(prefers-color-scheme: light)" srcset="https://user-images.githubusercontent.com/17237719/197883977-fcf70240-b460-4b3f-87b3-ae1c4430ee38.png">
+  <img alt="Class diagram with hierarchy." src="https://user-images.githubusercontent.com/17237719/197883977-fcf70240-b460-4b3f-87b3-ae1c4430ee38.png" width="600">
+</picture>
+
+
+
