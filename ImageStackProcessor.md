@@ -8,7 +8,7 @@ Some implementations (subclasses) in NANSEN include:
 * `nansen.processing.MotionCorrection` Abstract class for running motion correction on two photon recordings
 * `nansen.processing.RoiSegmentation` Abstract class for running auto detection of ROIs on two photon recordings
 * `nansen.stack.processor.TemporalDownsampler` Class for temporally downsampling of an `ImageStack`
-* `nansen.wrapper.flowreg.Processor` Class for running [flow registration](https://github.com/phflot/flow_registration) (motion correction)
+* `nansen.wrapper.flowreg.Processor` Class for running [Flow-Registration](https://github.com/phflot/flow_registration) (motion correction)
 * `nansen.wrapper.normcorre.Processor` Class for running [NoRMCorre](https://github.com/flatironinstitute/NoRMCorre) (motion correction)
 * `nansen.wrapper.extract.Processor` Class for running [EXTRACT](https://github.com/schnitzer-lab/EXTRACT-public) (roi segmentation)
 
