@@ -2,7 +2,7 @@
 
 The `ImageStackProcessor` provides functionality for splitting an `ImageStack` (typically in the time dimension) in multiple parts and running the processing on each part in sequence. Furthermore, if an `ImageStack` has multiple channels and/or planes, the iteration mode over these dimensions can be configured in a flexible manner. For example, it is possible to iterate over individual channels, run the processing on multiple channels simultaneously or to treat one channel as a reference channel and apply the results to the remaining channels.
 
-The class is designed so that algorithms can be restarted and skip over data that have already been processed (useful in cases where a matlab- or a system-error interrupts a time-consumpin process). It is also possible to rerun the method on a specified set of parts.
+The class is designed so that algorithms can be restarted and skip over data that have already been processed (useful in cases where a matlab- or a system-error interrupts a time-consuming process). It is also possible to rerun the method on a specified set of parts.
 
 Some implementations (subclasses) in NANSEN include:
 * `nansen.processing.MotionCorrection` Abstract class for running motion correction on two photon recordings
