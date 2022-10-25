@@ -15,7 +15,7 @@ Some implementations (subclasses) in NANSEN include:
 ## Diagram showing the hierarchy of classes
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://user-images.githubusercontent.com/17237719/197888495-2d193afe-81a1-456d-8c1b-82fa033484c7.png">
+  <source media="(prefers-color-scheme: dark)" srcset="https://user-images.githubusercontent.com/17237719/197888943-20f57c29-bc85-4352-97f3-09e608809155.png">
   <source media="(prefers-color-scheme: light)" srcset="https://user-images.githubusercontent.com/17237719/197883977-fcf70240-b460-4b3f-87b3-ae1c4430ee38.png">
   <img alt="Class diagram with hierarchy." src="https://user-images.githubusercontent.com/17237719/197883977-fcf70240-b460-4b3f-87b3-ae1c4430ee38.png" width="600">
 </picture>
