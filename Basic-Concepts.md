@@ -8,7 +8,7 @@ A user creates one or several projects to manage collections of experimental ses
 
 The name of the project will be used to create a namespace (or [package folder](https://www.mathworks.com/help/matlab/matlab_oop/scoping-classes-with-packages.html)) in Matlab, so it is required that the name is a valid variable name (i.e consist of letters and underscores) and recommended that it is short and concise. 
 
-The users can create their own table variables and session methods (more on this below) and these will be added to the namespace. In this way, session methods and table variables can be adapted to meet project-specific demands, while also retaining the same names across projects.
+Users can create their own table variables and session methods (more on this below) and these will be added to the project's namespace. In this way, session methods and table variables can be adapted to meet project-specific demands, while also retaining the same names across different projects.
 
 ## Data Locations
 A typical experiment might include data from different recording systems as well as different stages of processing. Each of these constitutes a **Data Location**. For example, when doing two-photon experiments, one computer is typically dedicated to the image acquisition whereas another computer is controlling the behavioural setup and recording behavior-related variables. These would be represented as different data locations, i.e "Rawdata_twophoton" and "Rawdata_behavior". 
