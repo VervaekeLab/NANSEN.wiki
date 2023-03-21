@@ -20,7 +20,25 @@ Here you can enter a name for the table variable, select what data type the vari
 Note: If you create a table variable for any of the default variables in the table, you can customize how their values are obtained. E.g table variables like Experiment and Protocol are meant to be configured like this by the user.
 
 ## Creating session subgroups
-text coming...
+
+To create a metatable for a subgroup of sessions, select the Metatable -> New Metatable... from Nansen's main app. 
+
+Right click on sessions and select "Add to Metatable" -> {Name of Metatable} to add sessions to the table. 
+
+**Note**: The new table will only contain links to the sessions from the main table, so if a session is modified, the changes should appear across all tables a session is member of.
+
+### Removing meta tables
+There is currently no way to remove tables from the GUI, but the commands below can be used in MATLAB's command window:
+
+Get an object representing the list of available metatables for the current project:
+
+`MTC = nansen.metadata.MetaTableCatalog`
+
+Remove an entry from the catalog: 
+
+`MTC.removeEntry(<name of table>)`
+
+where `<name of table>` should be replaced with the name as it appears in the `MetaTableName` column of MTC.
 
 ## Hiding columns
 Right click the column header and select **Hide this column**. To make the row visible again, right click in the table header and select **Column Settings...**
