@@ -19,9 +19,15 @@
 
 ### Two Photon
 
+#### Image Preprocessing
+- DeepInterpolation [GitHub](https://github.com/MATLAB-Community-Toolboxes-at-INCF/DeepInterpolation-MATLAB) | [bioRxiv](https://www.biorxiv.org/content/10.1101/2020.10.15.341602v1)
+
 #### Cell detection
 
-- GRaFT
+- GRaFT [GitHub](https://github.com/adamshch/GraFT-analysis) | [Publication](https://doi.org/10.1109/tip.2022.3171414)
+
+#### Signal decontamination / verification
+- SEUDO [GitHub](https://github.com/adamshch/SEUDO) | [Publication](https://doi.org/10.1038/s41592-022-01422-5)
 
 
 ## Wishlist
