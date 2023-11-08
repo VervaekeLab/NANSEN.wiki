@@ -1,3 +1,5 @@
+Note: This functionality is only available on the branch `dev-longitudinal-rois`
+
 ##  Preparations
 
 One of the most important things you can do in order to get good matches for rois across multiple sessions is to spend some extra minutes at the microscope before starting a recording session to optimize the x-, y- and z-position of the objective so that the FOV you record is as close as possible to a reference FOV. Have a good average image from the reference session open on the recording PC and use it to optimise the objective position. 
@@ -17,5 +19,17 @@ The method will also open the results in the imviewer so that you can visually e
 
 <img width="1055" alt="Screenshot 2023-11-08 at 19 46 02" src="https://github.com/VervaekeLab/NANSEN/assets/17237719/5ae5e0cd-4bdf-4f90-bba4-acaa15fd3a6e">
 
+## Step 2 - Edit Rois (optional)
+In this step, it is possible to manually edit rois (add, remove and reshape). Rois that are added or removed in one FOV will automatically be added or removed from other FOVs. Got to the menu, and find "Edit Rois".
 
+This will open the RoiManager plus an FOV switcher window. You can use the switcher to jump between FOVs of different sessions. NB: Change you make will be saved whenever you press to select FOVs.
 
+<img width="1083" alt="Screenshot 2023-11-08 at 22 17 08" src="https://github.com/VervaekeLab/NANSEN/assets/17237719/a8f0fac9-908d-447f-ac03-37017d2ae7ea">
+
+## Step 3 - Compute classification data
+
+This step is necessary in order to run the last step. It will create roi thumbnail images for each of the rois across all sessions, and also compute some simple statistics.
+
+## Step 4 - Classify multisession rois
+
+This method is still under development!
