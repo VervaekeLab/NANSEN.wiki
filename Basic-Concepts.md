@@ -16,11 +16,20 @@ A typical experiment might include data from different recording systems as well
 In Nansen, the user will use the `nansen.setup` application to create a DataLocationModel for each project. The DataLocationModel is configured so that Nansen can locate folders containing session data (session folders) from all the different Data Locations and match them to specific sessions. This includes specifying the root directory where data is located, as well as the subfolder organization of data. Once a DataLocationModel is properly configured, all the session folders from different Data Locations are accessible from a `Session` object (more about session objects below).
 
 ## Variables
-Each data location contains different files and file types containing data from the experiment. In order to work with all the data efficiently, Nansen needs to know which data **variables** are found in which files and how to open these files (since very often, file formats are custom and specific to a recording apparatus). Therefore, the user has to configure a VariableModel. 
+When working with Nansen, a key principle is that the user should not have to interact directly with files, but instead with data variables. A very short example workflow could look like this:
 
-The VariableModel maps a file (or a set of files) to a data variable and contains instructions of how to read and write data from the file. For example, different two-photon microscopes saves data differently, but all of them can generate a two-photon timeseries video. When working with data in Nansen, we should treat this type of data as a specific variable, e.g "TwoPhotonSeries" and this variable should look the same no matter which recording system was used to create it. ScanImage saves data to tiff stacks, SciScan saves data to binary files, PrairieView saves data to individual tiff files, etc. In order to load these data to a "TwoPhotonSeries" variable, custom file adapters are used (and specified in the VariableModel). Nansen already contains many file adapters for opening two-photon data, and and furthermore contains instructions for how to create user-defined file adapters.
+```
+twoPhotonImageStack = mySession.loadData('TwoPhotonSeries')
+motionCorrectedStack = nansen.wrapper.normcorre.Processor(twoPhotonImageStack)
+```
+(Note: To run motion correction in Nansen, it is better to run it from the menu in the Nansen app)
 
-In practice, this means that opening a TwoPhotonSeries in for any session, regardless of which recording system is used, the following command is used: twoPhotonSeries = sessionObject.Data.TwoPhotonSeries. 
+In order to make this work the user has to create a VariableModel. This is initially done during the initial project setup, but the VariableModel can be updated interactively at any time. The VariableModel maps a file (or a set of files) to a data variable and contains instructions on how to read and write data from the file. For the example above to work, there need to be a variable called "TwoPhotonSeries" and the model needs to know where to find that variable and how to read it. This is achieved by linking the variable to a file by specifying a pattern which should uniquely identify the file containing two-photon data and by specifying a **file adapter** 
+to use for reading the data. 
+
+Nansen provides file adapters for some common microscope formats (PrairieView, SciScan, ScanImage, more to come) and therefore it does not matter how the data is stored on the drive. ScanImage saves data to tiff stacks, SciScan saves data to binary files, PrairieView saves data to individual tiff files, etc, and the job of the file adapter's is to load the data into a standard data type that can be passed on to a processing method.
+
+In practice, this means that opening a TwoPhotonSeries for any session, regardless of which recording system is used, the following command is used: `twoPhotonImageStack = mySession.loadData('TwoPhotonSeries')`.
 
 Some data variables are predefined in Nansen, e.g variables related to two-photon data, rois and extracted fluorescence series, but the user can easily add any experimental files as custom **Variables**. Custom file adapters (m-files) can be dragged and dropped into Nansen, and a hopeful scenario is that users can share file adapters and thereby spend less time writing custom code to load data into their specific pipelines, but instead write session methods for working on standardised data variables.
 
