@@ -12,7 +12,7 @@
 * **w** : Send selected session objects to workspace
 
 ### Menu options (session methods):
-Pressing one of the following buttons while selecting items on the menus with session methods, will provide different options. Pressing the key will show a symbol in parenthesis, and when selecting the method, the following alternatives are available:
+Pressing one of the following buttons while selecting items on the [menus with session methods](https://github.com/VervaekeLab/NANSEN/wiki/Basic-Concepts), will provide different options. Pressing the key will show a symbol in parenthesis, and when selecting the method, the following alternatives are available:
 
 * **shift** : Open the options for that session method
 * **q** : Add the method to the task processor [q]ueue
