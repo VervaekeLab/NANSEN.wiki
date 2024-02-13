@@ -18,7 +18,7 @@ In Nansen, the user will use the `nansen.setup` application to create a DataLoca
 ## Variables
 When working with Nansen, a key principle is that the user should not have to interact directly with files, but instead with data variables. A very short example workflow could look like this:
 
-```
+``` matlab
 twoPhotonImageStack = mySession.loadData('TwoPhotonSeries')
 motionCorrectedStack = nansen.wrapper.normcorre.Processor(twoPhotonImageStack)
 ```
