@@ -7,16 +7,19 @@
 
 ## Nansen
 
-### Session Table
+### Session table
 
 * **w** : Send selected session objects to workspace
 
 ### Menu options (session methods):
-Pressing one of the following buttons while selecting items on the [menus with session methods](https://github.com/VervaekeLab/NANSEN/wiki/Basic-Concepts), will provide different options. Pressing the key will show a symbol in parenthesis, and when selecting the method, the following alternatives are available:
+There are different modes available for each of the [session methods in the menus](https://github.com/VervaekeLab/NANSEN/wiki/Basic-Concepts). To activate a mode, press and hold one of the keys in the list below. When the key is pressed, a symbol should appear next to the name of the method. For example, when pressing and holding the shift button, an ellipsis (...) should appear next to each session method in the menu. The following modes are currently available:
 
 * **shift** : Open the options for that session method
 * **q** : Add the method to the task processor [q]ueue
-* **e** : Open (and [e]dit) the m-file for the session method.
+* **e** : Open (and [e]dit) the m-file for the session method
+* **h** : Open a help dialog with description/help for the session method
+
+Note: These modes are not working when using nansen through a remote connection, like teamviewer.
 
 ## Imviewer
 * **q** : Activate/deactivate mouse tool for zooming in
