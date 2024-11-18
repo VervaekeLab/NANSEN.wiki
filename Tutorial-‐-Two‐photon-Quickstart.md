@@ -28,3 +28,13 @@ After the project is added, you should see the following window:
 To learn more about the NANSEN session browser, check out the [Basic Concepts](https://github.com/VervaekeLab/NANSEN/wiki/Basic-Concepts) and the [Session Table](https://github.com/VervaekeLab/NANSEN/wiki/Session-Table) pages.
 
 ## Two-Photon Data Processing with NANSEN
+
+This section will describe how to do the following:
+1. Download raw data
+2. Configure and run motion correction
+3. Run auto segmentation
+4. Manually add, edit and remove rois
+5. Classify / curate rois
+6. Extract roi signals
+7. Compute Delta F over F
+8. Deconvolve Delta F over F
