@@ -49,5 +49,5 @@ You can now view the example data by selecting **`Data`** &#8594; **`Open`** &#8
 ### Configure and run motion correction
 From the menu, select **`Process`** &#8594; **`Motion Correction`** &#8594; **`Motion Correction (NoRMCorre)`** &#8594; **`Nonrigid (4x4)`**
 
-This will initialise motion correction on the raw data using [NoRMCorre]() with preset options that runs non-rigid motion correction by splitting the FOV in 4 by 4 tiles.
+This will initialise motion correction on the raw data using [NoRMCorre](https://github.com/flatironinstitute/NoRMCorre) with preset options that runs non-rigid motion correction by splitting the FOV in 4 by 4 tiles.
 
