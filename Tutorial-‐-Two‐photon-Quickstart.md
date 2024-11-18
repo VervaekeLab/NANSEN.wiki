@@ -7,7 +7,7 @@ This tutorial will walk through the steps of:
 
 ## Installing NANSEN
 Install NANSEN by going to the Addon-Explorer in MATLAB. 
-- In the Home menu, select Add-Ons -> Get Add-Ons
+- In the Home menu, select [Add-Ons -> Get Add-Ons](https://github.com/openMetadataInitiative/openMINDS_MATLAB#detailed-installation-instructions)
 - Search for NANSEN
 - Select "NANSEN - Neuro Analysis Software Ensemble"
 - Press the "Add" button
