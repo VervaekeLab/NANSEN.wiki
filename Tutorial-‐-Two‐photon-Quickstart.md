@@ -1,0 +1,28 @@
+# Tutorial - Two-photon Quickstart
+
+This tutorial will walk through the steps of:
+1. Installing nansen
+2. Downloading a demo project
+3. Running through a typical Two-Photon data processing pipeline
+
+## Installing NANSEN
+Install NANSEN by going to the Addon-Explorer in MATLAB. 
+- In the Home menu, select Add-Ons -> Get Add-Ons
+- Search for NANSEN
+- Select "NANSEN - Neuro Analysis Software Ensemble"
+- Press the "Add" button
+
+Alternatively, download the MLTBX file from [FileExchange](https://se.mathworks.com/matlabcentral/mlc-downloads/downloads/nansen/6f443523-768e-463b-ad83-274bc37730ec/packages/mltbx) and install manually.
+
+## Downloading a demo project
+After NANSEN is installed, run:
+``` matlab
+nansen_tutorial
+```
+
+Select "Nansen - Two-photon Quickstart" in the popup-dialog and wait while the demo project is downloaded and added to NANSEN.
+
+After the project is added, you should see the following window:
+<img width="1257" alt="1-nansen-window" src="https://github.com/user-attachments/assets/dbea5607-8488-421a-8319-251476583299">
+
+
