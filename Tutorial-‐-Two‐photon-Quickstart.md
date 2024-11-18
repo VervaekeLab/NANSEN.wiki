@@ -3,7 +3,7 @@
 This tutorial will walk through the steps of:
 1. [Installing NANSEN](#installing-nansen)
 2. [Downloading a demo project](#downloading-a-demo-project)
-3. [Running through a typical Two-Photon data processing pipeline](#two-photon-data-processing-with-nanse)
+3. [Running through a typical Two-Photon data processing pipeline](#two-photon-data-processing-with-nansen)
 
 ## Installing NANSEN
 Install NANSEN by going to the Addon-Explorer in MATLAB. 
