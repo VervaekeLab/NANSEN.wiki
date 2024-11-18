@@ -7,7 +7,7 @@ This tutorial will walk through the steps of:
 
 ## Installing NANSEN
 Install NANSEN by going to the Addon-Explorer in MATLAB. 
-- In the Home menu, select [Add-Ons -> Get Add-Ons](https://github.com/openMetadataInitiative/openMINDS_MATLAB#detailed-installation-instructions) (external example)
+- In the Home menu, select [**`Add-Ons`** &#8594; **`Get Add-Ons`**](https://github.com/openMetadataInitiative/openMINDS_MATLAB#detailed-installation-instructions) (external example)
 - Search for NANSEN
 - Select "NANSEN - Neuro Analysis Software Ensemble"
 - Press the "Add" button
@@ -20,18 +20,18 @@ After NANSEN is installed, run:
 nansen_tutorial
 ```
 
-Select "Nansen - Two-photon Quickstart" in the popup-dialog and wait while the demo project is downloaded and added to NANSEN.
+Select **`Nansen - Two-photon Quickstart`** in the popup-dialog and wait while the demo project is downloaded and added to NANSEN.
 
 After the project is added, you should see the following window:
 <img width="1257" alt="1-nansen-window" src="https://github.com/user-attachments/assets/dbea5607-8488-421a-8319-251476583299">
 
-To learn more about the NANSEN session browser, check out the [Basic Concepts](https://github.com/VervaekeLab/NANSEN/wiki/Basic-Concepts) and the [Session Table](https://github.com/VervaekeLab/NANSEN/wiki/Session-Table) pages.
+To learn more about the NANSEN session browser, check out the [Basic Concepts](https://github.com/VervaekeLab/NANSEN/wiki/Basic-Concepts) and the [Session Table](https://github.com/VervaekeLab/NANSEN/wiki/Session-Table) pages of this Wiki.
 
 ## Two-Photon Data Processing with NANSEN
 
 This section will describe how to do the following:
 1. [Download raw data](#download-raw-data)
-2. Configure and run motion correction
+2. [Configure and run motion correction](#configure-and-run-motion-correction)
 3. Run auto segmentation
 4. Manually add, edit and remove rois
 5. Classify / curate rois
@@ -40,5 +40,14 @@ This section will describe how to do the following:
 8. Deconvolve Delta F over F
 
 ### Download raw data
-Select the example session and select "Data" -> "Download Demo Data" from the menu. This will download a 500MB example file that can be used as a toy example in the steps that follows.
+Select the example session and select **`Data`** &#8594; **`Download Demo Data`** from the menu. This will download a 500MB example file that can be used as a toy example in the steps that follow.
 ![2-download-data](https://github.com/user-attachments/assets/0eed4a59-d153-4ffb-9889-9efe9e0ba9bd)
+
+You can now view the example data by selecting **`Data`** &#8594; **`Open`** &#8594; **`Two Photon Raw Images`**
+![3-view-data](https://github.com/user-attachments/assets/034ae555-13f1-4d40-a014-063936fc7676)
+
+### Configure and run motion correction
+From the menu, select **`Process`** &#8594; **`Motion Correction`** &#8594; **`Motion Correction (NoRMCorre)`** &#8594; **`Nonrigid (4x4)`**
+
+This will initialise motion correction on the raw data using [NoRMCorre]() with preset options that runs non-rigid motion correction by splitting the FOV in 4 by 4 tiles.
+
