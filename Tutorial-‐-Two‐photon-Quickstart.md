@@ -1,9 +1,9 @@
 # Tutorial - Two-photon Quickstart
 
 This tutorial will walk through the steps of:
-1. Installing nansen
-2. Downloading a demo project
-3. Running through a typical Two-Photon data processing pipeline
+1. [Installing NANSEN](#installing-nansen)
+2. [Downloading a demo project](#downloading-a-demo-project)
+3. [Running through a typical Two-Photon data processing pipeline](#two-photon-data-processing-with-nanse)
 
 ## Installing NANSEN
 Install NANSEN by going to the Addon-Explorer in MATLAB. 
@@ -25,4 +25,6 @@ Select "Nansen - Two-photon Quickstart" in the popup-dialog and wait while the d
 After the project is added, you should see the following window:
 <img width="1257" alt="1-nansen-window" src="https://github.com/user-attachments/assets/dbea5607-8488-421a-8319-251476583299">
 
+To learn more about the NANSEN session browser, check out the [Basic Concepts](https://github.com/VervaekeLab/NANSEN/wiki/Basic-Concepts) and the [Session Table](https://github.com/VervaekeLab/NANSEN/wiki/Session-Table) pages.
 
+## Two-Photon Data Processing with NANSEN
