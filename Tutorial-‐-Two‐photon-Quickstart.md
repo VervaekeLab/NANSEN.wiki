@@ -30,7 +30,7 @@ To learn more about the NANSEN session browser, check out the [Basic Concepts](h
 ## Two-Photon Data Processing with NANSEN
 
 This section will describe how to do the following:
-1. Download raw data
+1. [Download raw data](#download-raw-data)
 2. Configure and run motion correction
 3. Run auto segmentation
 4. Manually add, edit and remove rois
@@ -38,3 +38,7 @@ This section will describe how to do the following:
 6. Extract roi signals
 7. Compute Delta F over F
 8. Deconvolve Delta F over F
+
+### Download raw data
+Select the example session and select "Data" -> "Download Demo Data" from the menu. This will download a 500MB example file that can be used as a toy example in the steps that follows.
+![2-download-data](https://github.com/user-attachments/assets/0eed4a59-d153-4ffb-9889-9efe9e0ba9bd)
