@@ -43,11 +43,19 @@ This section will describe how to do the following:
 Select the example session and select **`Data`** &#8594; **`Download Demo Data`** from the menu. This will download a 500MB example file that can be used as a toy example in the steps that follow.
 ![2-download-data](https://github.com/user-attachments/assets/0eed4a59-d153-4ffb-9889-9efe9e0ba9bd)
 
-You can now view the example data by selecting **`Data`** &#8594; **`Open`** &#8594; **`Two Photon Raw Images`**
-![3-view-data](https://github.com/user-attachments/assets/034ae555-13f1-4d40-a014-063936fc7676)
+You can now view the example data in the imviewer app by selecting **`Data`** &#8594; **`Open`** &#8594; **`Two Photon Raw Images`**
+![3-view-data](https://github.com/user-attachments/assets/034ae555-13f1-4d40-a014-063936fc7676). To learn more about the imviewer app, see [this wiki page](https://github.com/VervaekeLab/NANSEN/wiki/App-%E2%80%90-Imviewer)
 
 ### Configure and run motion correction
 From the menu, select **`Process`** &#8594; **`Motion Correction`** &#8594; **`Motion Correction (NoRMCorre)`** &#8594; **`Nonrigid (4x4)`**
 
 This will initialise motion correction on the raw data using [NoRMCorre](https://github.com/flatironinstitute/NoRMCorre) with preset options that runs non-rigid motion correction by splitting the FOV in 4 by 4 patches.
+
+The motion correction will start and the progress will be displayed in MATLAB's command window. The process should take a few minutes, and when it finishes, you can open the newly corrected images by selecting  **`Data`** &#8594; **`Open`** &#8594; **`Two Photon Motion Corrected`** from the menu. We can now place the raw data and the motion corrected data side by side and create an average projection to visualise the result of motion correction. It is of course also possible to scroll through the video to see the result.
+
+<img width="1245" alt="4-compare-motion-correction" src="https://github.com/user-attachments/assets/eb4d8cbd-5f89-46eb-98e4-eee11ae43ab7">
+
+
+
+
 
