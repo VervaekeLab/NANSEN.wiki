@@ -42,7 +42,7 @@ This section will describe how to do the following:
 
 
 ### Download raw data
-[(Back to top)](#tutorial---two-photon-quickstart) 
+[(Back to contents)](#two-photon-data-processing-with-nansen) 
 
 Select the example session and select **`Data`** &#8594; **`Download Demo Data`** from the menu. This will download a 500MB example file that can be used as a toy example in the steps that follow.
 ![2-download-data](https://github.com/user-attachments/assets/0eed4a59-d153-4ffb-9889-9efe9e0ba9bd)
@@ -51,7 +51,7 @@ You can now view the example data in the imviewer app by selecting **`Data`** &#
 ![3-view-data](https://github.com/user-attachments/assets/034ae555-13f1-4d40-a014-063936fc7676)
 
 ### Configure and run motion correction
-[(Back to top)](#tutorial---two-photon-quickstart) 
+[(Back to contents)](#two-photon-data-processing-with-nansen) 
 
 From the menu, select **`Process`** &#8594; **`Motion Correction`** &#8594; **`Motion Correction (NoRMCorre)`** &#8594; **`Nonrigid (4x4)`**
 
@@ -73,7 +73,7 @@ Each of these methods are available in the menu under **`Process`** &#8594; **`M
 To learn more about the parameters, please refer to the documentation of each respective method. Some of the options are however specific to NANSEN, in particular the options found under the **`Preview`** tab allows you to test different parameters on a subset of the image frames. This is especially useful for exploring parameters on large image stacks which might need custom parameters for optimal correction.
 
 ### Run auto segmentation
-[(Back to top)](#tutorial---two-photon-quickstart) 
+[(Back to contents)](#two-photon-data-processing-with-nansen) 
 
 When the data is motion-corrected, we can run autosegmentation to identify RoIs for neuronal cell bodies in the image.
 Currently three methods for running autosegmenation are included in NANSEN: 
@@ -92,15 +92,20 @@ To illustrate how NANSEN quickly lets you try out and compare multiple different
 
 
 ### Manually add, edit and remove rois
+[(Back to contents)](#two-photon-data-processing-with-nansen) 
 
 
 ### Classify / curate rois
+[(Back to contents)](#two-photon-data-processing-with-nansen) 
 
 
 ### Extract roi signals
+[(Back to contents)](#two-photon-data-processing-with-nansen) 
 
 
 ### Compute Delta F over F
+[(Back to contents)](#two-photon-data-processing-with-nansen) 
 
 
 ### Deconvolve Delta F over F
+[(Back to contents)](#two-photon-data-processing-with-nansen) 
