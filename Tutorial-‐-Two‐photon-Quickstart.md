@@ -1,3 +1,5 @@
+<!-- # This is a hidden header -->
+
 # Tutorial - Two-photon Quickstart
 
 This tutorial will walk through the steps of:
