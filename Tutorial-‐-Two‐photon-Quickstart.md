@@ -34,11 +34,12 @@ This section will describe how to do the following:
 1. [Download raw data](#download-raw-data)
 2. [Configure and run motion correction](#configure-and-run-motion-correction)
 3. [Run auto segmentation](#run-auto-segmentation)
-4. Manually add, edit and remove rois
-5. Classify / curate rois
-6. Extract roi signals
-7. Compute Delta F over F
-8. Deconvolve Delta F over F
+4. [Manually add, edit and remove rois](#manually-add,-edit-and-remove-rois) 
+5. [Classify / curate rois](#classify-/-curate-rois) 
+6. [Extract roi signals](#extract-roi-signals) 
+7. [Compute Delta F over F](#compute-delta-f-over-f) 
+8. [Deconvolve Delta F over F](#deconvolve-delta-f-over-f) 
+
 
 ### Download raw data
 [(Back to top)](#tutorial---two-photon-quickstart) 
@@ -90,4 +91,16 @@ As this is a very short video example, the performance of the method might not b
 To illustrate how NANSEN quickly lets you try out and compare multiple different methods, select **`Process`** &#8594; **`Autosegmentation`** &#8594; **`Quicky (autosegmentation)`** &#8594; **`Soma`** from the menu and open the results in Roimanager again.
 
 
+### Manually add, edit and remove rois
 
+
+### Classify / curate rois
+
+
+### Extract roi signals
+
+
+### Compute Delta F over F
+
+
+### Deconvolve Delta F over F
