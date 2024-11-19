@@ -43,8 +43,8 @@ This section will describe how to do the following:
 Select the example session and select **`Data`** &#8594; **`Download Demo Data`** from the menu. This will download a 500MB example file that can be used as a toy example in the steps that follow.
 ![2-download-data](https://github.com/user-attachments/assets/0eed4a59-d153-4ffb-9889-9efe9e0ba9bd)
 
-You can now view the example data in the imviewer app by selecting **`Data`** &#8594; **`Open`** &#8594; **`Two Photon Raw Images`**
-![3-view-data](https://github.com/user-attachments/assets/034ae555-13f1-4d40-a014-063936fc7676). To learn more about the imviewer app, see [this wiki page](https://github.com/VervaekeLab/NANSEN/wiki/App-%E2%80%90-Imviewer)
+You can now view the example data in the imviewer app by selecting **`Data`** &#8594; **`Open`** &#8594; **`Two Photon Raw Images`**. To learn more about the imviewer app, see [this wiki page](https://github.com/VervaekeLab/NANSEN/wiki/App-%E2%80%90-Imviewer)
+![3-view-data](https://github.com/user-attachments/assets/034ae555-13f1-4d40-a014-063936fc7676)
 
 ### Configure and run motion correction
 From the menu, select **`Process`** &#8594; **`Motion Correction`** &#8594; **`Motion Correction (NoRMCorre)`** &#8594; **`Nonrigid (4x4)`**
