@@ -1,5 +1,5 @@
 To get started, check out the tutorials:
-- [Two‐photon Quickstart] (https://github.com/VervaekeLab/NANSEN/wiki/Tutorial-%E2%80%90-Two%E2%80%90photon-Quickstart#two-photon-data-processing-with-nansen)
+- [Two‐photon Quickstart](https://github.com/VervaekeLab/NANSEN/wiki/Tutorial-%E2%80%90-Two%E2%80%90photon-Quickstart)
 
 To learn more about how to use NANSEN, please see these topic pages:
 * [Basic Concepts](https://github.com/VervaekeLab/nansen/wiki/Basic-Concepts)
