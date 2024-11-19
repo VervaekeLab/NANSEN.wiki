@@ -28,11 +28,12 @@ After the project is added, you should see the following window:
 To learn more about the NANSEN session browser, check out the [Basic Concepts](https://github.com/VervaekeLab/NANSEN/wiki/Basic-Concepts) and the [Session Table](https://github.com/VervaekeLab/NANSEN/wiki/Session-Table) pages of this Wiki.
 
 ## Two-Photon Data Processing with NANSEN
+[(Back to top)](#tutorial---two-photon-quickstart) 
 
 This section will describe how to do the following:
 1. [Download raw data](#download-raw-data)
 2. [Configure and run motion correction](#configure-and-run-motion-correction)
-3. Run auto segmentation
+3. [Run auto segmentation](#run-auto-segmentation)
 4. Manually add, edit and remove rois
 5. Classify / curate rois
 6. Extract roi signals
@@ -40,6 +41,8 @@ This section will describe how to do the following:
 8. Deconvolve Delta F over F
 
 ### Download raw data
+[(Back to top)](#tutorial---two-photon-quickstart) 
+
 Select the example session and select **`Data`** &#8594; **`Download Demo Data`** from the menu. This will download a 500MB example file that can be used as a toy example in the steps that follow.
 ![2-download-data](https://github.com/user-attachments/assets/0eed4a59-d153-4ffb-9889-9efe9e0ba9bd)
 
@@ -47,6 +50,8 @@ You can now view the example data in the imviewer app by selecting **`Data`** &#
 ![3-view-data](https://github.com/user-attachments/assets/034ae555-13f1-4d40-a014-063936fc7676)
 
 ### Configure and run motion correction
+[(Back to top)](#tutorial---two-photon-quickstart) 
+
 From the menu, select **`Process`** &#8594; **`Motion Correction`** &#8594; **`Motion Correction (NoRMCorre)`** &#8594; **`Nonrigid (4x4)`**
 
 This will initialise motion correction on the raw data using [NoRMCorre](https://github.com/flatironinstitute/NoRMCorre) with preset options that runs non-rigid motion correction by splitting the FOV in grid of 4 by 4 patches.
@@ -66,6 +71,23 @@ Each of these methods are available in the menu under **`Process`** &#8594; **`M
 
 To learn more about the parameters, please refer to the documentation of each respective method. Some of the options are however specific to NANSEN, in particular the options found under the **`Preview`** tab allows you to test different parameters on a subset of the image frames. This is especially useful for exploring parameters on large image stacks which might need custom parameters for optimal correction.
 
+### Run auto segmentation
+[(Back to top)](#tutorial---two-photon-quickstart) 
+
+When the data is motion-corrected, we can run autosegmentation to identify RoIs for neuronal cell bodies in the image.
+Currently three methods for running autosegmenation are included in NANSEN: 
+- EXTRACT
+- Suite2p (MATLAB version)
+- Quicky (A quick and custom nansen builtin that worked well for thy-1 data from our lab)
+
+In our experience, EXTRACT is a very powerful method for accurately detecting rois. To run autosegmentation, select **`Process`** &#8594; **`Autosegmentation`** &#8594; **`Extract (Autosegmentation)`** from the menu. As before, progress is displayed in MATLAB's command window. The process should take a few minutes, and when finished you can visualise the results in the [Roimanager app](https://github.com/VervaekeLab/NANSEN/wiki/App-%E2%80%90-Roimanager) by selecting **`Process`** &#8594; **`Curation`** &#8594; **`Open Roi Manager`** from the menu.
+
+<img width="1289" alt="6-roimanager" src="https://github.com/user-attachments/assets/a009f947-bbe8-410b-ae87-33404da7a547">
+In the roimanager it is possible to interactively add, remove and edit rois as well as look at the roi signals while also scrolling through the video. To learn more about the features of the roimanager, see [this wiki page](https://github.com/VervaekeLab/NANSEN/wiki/App-%E2%80%90-Roimanager).
+
+As this is a very short video example, the performance of the method might not be ideal (although still impressive).
+
+To illustrate how NANSEN quickly lets you try out and compare multiple different methods, select **`Process`** &#8594; **`Autosegmentation`** &#8594; **`Quicky (autosegmentation)`** &#8594; **`Soma`** from the menu and open the results in Roimanager again.
 
 
 
