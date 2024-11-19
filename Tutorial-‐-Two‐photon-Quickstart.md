@@ -55,6 +55,16 @@ The motion correction will start and the progress will be displayed in MATLAB's 
 
 <img width="1245" alt="4-compare-motion-correction" src="https://github.com/user-attachments/assets/eb4d8cbd-5f89-46eb-98e4-eee11ae43ab7">
 
+#### Configuring motion-correction
+It is also possible to interactively explore different motion-correction algorithms and parameters. Currently two methods are included in NANSEN: 
+- FlowRegistration
+- NoRMCorre
+
+Each of these methods are available in the menu under **`Process`** &#8594; **`Motion Correction`**. In order to configure parameters for a method, you can hold down the shift button while browsing the menu. [An ellipsis (...)](https://github.com/VervaekeLab/NANSEN/wiki/Keyboard-Shortcuts#menu-options-session-methods) will appear next to the menu options and when you press one of the options, the raw images will open in the imviewer together with a settings panel where you can change the motion correction parameters:
+
+<img width="1245" alt="5-motion-correction-settings" src="https://github.com/user-attachments/assets/62592d06-78a9-47df-97bf-8654167445a9">
+
+To learn more about the parameters, please refer to the documentation of each respective method. Some of the options are however specific to NANSEN, in particular the options found under the **`Preview`** tab allows you to test different parameters on a subset of the image frames. This is especially useful for exploring parameters on large image stacks which might need custom parameters for optimal correction.
 
 
 
