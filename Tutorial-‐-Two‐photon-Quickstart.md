@@ -49,7 +49,7 @@ You can now view the example data in the imviewer app by selecting **`Data`** &#
 ### Configure and run motion correction
 From the menu, select **`Process`** &#8594; **`Motion Correction`** &#8594; **`Motion Correction (NoRMCorre)`** &#8594; **`Nonrigid (4x4)`**
 
-This will initialise motion correction on the raw data using [NoRMCorre](https://github.com/flatironinstitute/NoRMCorre) with preset options that runs non-rigid motion correction by splitting the FOV in 4 by 4 patches.
+This will initialise motion correction on the raw data using [NoRMCorre](https://github.com/flatironinstitute/NoRMCorre) with preset options that runs non-rigid motion correction by splitting the FOV in grid of 4 by 4 patches.
 
 The motion correction will start and the progress will be displayed in MATLAB's command window. The process should take a few minutes, and when it finishes, you can open the newly corrected images by selecting  **`Data`** &#8594; **`Open`** &#8594; **`Two Photon Motion Corrected`** from the menu. We can now place the raw data and the motion corrected data side by side and create an average projection to visualise the result of motion correction. It is of course also possible to scroll through the video to see the result.
 
