@@ -83,7 +83,7 @@ Currently three methods for running autosegmenation are included in NANSEN:
 In our experience, EXTRACT is a very powerful method for accurately detecting rois. To run autosegmentation, select **`Process`** &#8594; **`Autosegmentation`** &#8594; **`Extract (Autosegmentation)`** from the menu. As before, progress is displayed in MATLAB's command window. The process should take a few minutes, and when finished you can visualise the results in the [Roimanager app](https://github.com/VervaekeLab/NANSEN/wiki/App-%E2%80%90-Roimanager) by selecting **`Process`** &#8594; **`Curation`** &#8594; **`Open Roi Manager`** from the menu.
 
 <img width="1289" alt="6-roimanager" src="https://github.com/user-attachments/assets/a009f947-bbe8-410b-ae87-33404da7a547">
-In the roimanager it is possible to interactively add, remove and edit rois as well as look at the roi signals while also scrolling through the video. To learn more about the features of the roimanager, see [this wiki page](https://github.com/VervaekeLab/NANSEN/wiki/App-%E2%80%90-Roimanager).
+In the roimanager it is possible to interactively add, remove and edit rois as well as look at the roi signals while also scrolling through the video. To learn more about the features of the roimanager, see the Roimanager wiki page.
 
 As this is a very short video example, the performance of the method might not be ideal (although still impressive).
 
