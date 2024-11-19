@@ -100,10 +100,19 @@ To illustrate how NANSEN quickly lets you try out and compare multiple different
 ### Classify / curate rois
 [(Back to contents)](#two-photon-data-processing-with-nansen) 
 
+To classify rois, open the RoiClassifier app by selecting  **`Process`** &#8594; **`Curation`** &#8594; **`Open Roi Classifier`**  from the menu. The RoiClassifier displays an image of all the identified RoIs in a grid and provides options for sorting according to different criteria as well as multi selecting and setting a classification state.
+
+In the screenshot below, the first row of RoIs all look good, and they are marked as "Accepted". On the bottom row a few of the RoIs appear to include two cells and they are marked as "Rejected". 
+<img width="1285" alt="7-roiclassifier" src="https://github.com/user-attachments/assets/e1fc3a0b-d9ba-4e39-a693-768b606c4ff1">
+
+Todo: Saving classified rois
 
 ### Extract roi signals
 [(Back to contents)](#two-photon-data-processing-with-nansen) 
 
+As you might have experienced from the previous steps, you might now have multiple sets of rois. To proceed with signal extraction, we need to select one of those sets. To do this, select **`Process`** &#8594; **`Signal Extraction`** &#8594; **`Select Roi For Signal Extraction`** from the menu.
+
+After doing this, we can next select **`Process`** &#8594; **`Signal Extraction`** &#8594; **`Extract Signals`**. As we discussed in the section on motion correction, it is also possible to use the shift key to activate the ellipsis mode where an interactive viewer opens and parameters can be changed.
 
 ### Compute Delta F over F
 [(Back to contents)](#two-photon-data-processing-with-nansen) 
