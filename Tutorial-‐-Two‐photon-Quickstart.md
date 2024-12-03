@@ -72,7 +72,11 @@ Each of these methods are available in the menu under **`Process`** &#8594; **`M
 
 <img width="1245" alt="5-motion-correction-settings" src="https://github.com/user-attachments/assets/62592d06-78a9-47df-97bf-8654167445a9">
 
+> **ℹ️ Tip: To get an overview of the method and it's parameters, press down the "h" key on the keyboard and select the method from the menu.**
+
+
 To learn more about the parameters, please refer to the documentation of each respective method. Some of the options are however specific to NANSEN, in particular the options found under the **`Preview`** tab allows you to test different parameters on a subset of the image frames. This is especially useful for exploring parameters on large image stacks which might need custom parameters for optimal correction.
+
 
 ### Run auto segmentation
 [(Back to contents)](#two-photon-data-processing-with-nansen) 
