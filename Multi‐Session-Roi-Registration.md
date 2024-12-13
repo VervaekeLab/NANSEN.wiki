@@ -1,4 +1,4 @@
-Note: This functionality is only available on the branch `dev-longitudinal-rois`
+Note: This functionality is only available on the branch [`x/issue/030-create-tutorial`](https://github.com/VervaekeLab/NANSEN/tree/x/issue/030-create-tutorial)
 
 ##  Preparations
 
