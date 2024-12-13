@@ -114,13 +114,31 @@ Todo: Saving classified rois
 ### Extract roi signals
 [(Back to contents)](#two-photon-data-processing-with-nansen) 
 
-As you might have experienced from the previous steps, you might now have multiple sets of rois. To proceed with signal extraction, we need to select one of those sets. To do this, select **`Process`** &#8594; **`Signal Extraction`** &#8594; **`Select Roi For Signal Extraction`** from the menu.
+As you might have noticed from the previous steps, it is now possible to have multiple sets of rois. To proceed with signal extraction, we need to select one of those sets. To do this, select **`Process`** &#8594; **`Signal Extraction`** &#8594; **`Select Roi For Signal Extraction`** from the menu.
 
-After doing this, we can next select **`Process`** &#8594; **`Signal Extraction`** &#8594; **`Extract Signals`**. As we discussed in the section on motion correction, it is also possible to use the shift key to activate the ellipsis mode where an interactive viewer opens and parameters can be changed.
+After doing this, we can next select **`Process`** &#8594; **`Signal Extraction`** &#8594; **`Extract Signals`**. As we discussed in the section on motion correction, the shift key can be used to activate the ellipsis mode where an interactive viewer opens and parameters can be changed.
 
 ### Compute Delta F over F
-[(Back to contents)](#two-photon-data-processing-with-nansen) 
+[(Back to contents)](#two-photon-data-processing-with-nansen)
+To compute Delta F over F, select **`Process`** &#8594; **`Signal Extraction`** &#8594; **`Compute Delta F over F`** from the menu. Again, use `h` or `shift` if you want to learn more obout the available options or explore the parameters. In the interactive view, you can select individual rois and change the parameters to see how that will influence the result.
 
+![9-dff](https://github.com/user-attachments/assets/3f0a93fb-2fec-4c6b-8231-2c5e1ba2e6c7)
+
+After running the DFF calculator, the signals can also be viewed by selecting **`Data`** &#8594; **`View`** &#8594; **`View Dff`** from the menu.
 
 ### Deconvolve Delta F over F
 [(Back to contents)](#two-photon-data-processing-with-nansen) 
+
+The final standard step in a calcium-imaging pipeline is deconvolution of Delta F over F signals. At the moment, the only option is the deconvolution from CaImAn, but we hope to add more later. Deconvolution is found in the menu:
+**`Process`** &#8594; **`Deconvolution`** &#8594; **`Deconvolution Caiman`**
+
+## Locating Files
+The different steps of the pipeline produces intermediate and final results. The files are stored in a session folder, and you can interact directly with the files in the **File Viewer** tab.
+
+![Screenshot 2024-12-13 at 12 25 38](https://github.com/user-attachments/assets/c9c20282-581f-406f-a8da-4e8d7d977179)
+
+
+## Summary
+This tutorial has covered how NANSEN can be used for interactively running a standard two-photon calcium imaging pipeline. It shows how it is possible to fine-tune parameters, select different methods for running individual steps and compare the results in order to find the best settings for the data at hand.
+
+This is just the start though. NANSEN is built around the concept of modularity, and provides templates for defining your own session methods and file-reading routines. The core idea is that you should be able to use NANSEN as an interactive data manager, and combine community developed processing tools with your own custom methods in order to create a highly efficient and customisable data management and analysis platform.
