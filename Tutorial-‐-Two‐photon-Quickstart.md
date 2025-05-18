@@ -27,7 +27,10 @@ Select **`Nansen - Two-photon Quickstart`** in the popup-dialog and wait while t
 After the project is added, you should see the following window:
 <img width="1257" alt="1-nansen-window" src="https://github.com/user-attachments/assets/dbea5607-8488-421a-8319-251476583299">
 
-To learn more about the NANSEN session browser, check out the [Basic Concepts](https://github.com/VervaekeLab/NANSEN/wiki/Basic-Concepts) and the [Session Table](https://github.com/VervaekeLab/NANSEN/wiki/Session-Table) pages of this Wiki.
+
+
+> [!TIP]
+> To learn more about the NANSEN session browser, check out the [Basic Concepts](https://github.com/VervaekeLab/NANSEN/wiki/Basic-Concepts) and the [Session Table](https://github.com/VervaekeLab/NANSEN/wiki/Session-Table) pages of this Wiki.
 
 ## Two-Photon Data Processing with NANSEN
 [(Back to top)](#tutorial---two-photon-quickstart) 
