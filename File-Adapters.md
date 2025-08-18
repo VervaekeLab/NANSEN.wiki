@@ -12,6 +12,8 @@ FileAdapters provide a unified interface for reading and writing different file 
 
 Learn how to use FileAdapters to load and save data in just a few steps.
 
+Each file is mapped to a file adapter. This is defined in a configuration file (JSON? Matlab?).
+
 #### Loading Your First File
 ```matlab
 % Load any supported file format
