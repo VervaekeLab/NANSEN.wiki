@@ -10,8 +10,6 @@ FileAdapters provide a unified interface for reading and writing different file 
 
 ### Getting Started with FileAdapters
 
-Learn how to use FileAdapters to load and save data in just a few steps.
-
 #### Loading Your First File
 ```matlab
 % Load any supported file format
@@ -22,15 +20,6 @@ disp(data)
 ```
 Note: in this example 'mydata.roi' has already been mapped to a File Adapter (specified in JSON XXXX). 
 For new files, we can select the File Adapter or create a new one (see Creating Your First FileAdapter)
-
-#### Saving Data
-```matlab
-% Save data in any supported format
-nansen.save('output.mat', data);
-
-% Save in a different format
-nansen.save('output.json', data);
-```
 
 #### Working with Specific Adapters
 ```matlab
@@ -158,6 +147,16 @@ function write(filename, data)
     fclose(fid);
 end
 ```
+
+## Saving Data
+```matlab
+% Save data in any supported format
+nansen.save('output.mat', data);
+
+% Save in a different format
+nansen.save('output.json', data);
+```
+
 
 ---
 
