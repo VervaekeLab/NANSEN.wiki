@@ -148,7 +148,7 @@ function write(filename, data)
 end
 ```
 
-## Saving Data
+### Saving Data
 ```matlab
 % Save data in any supported format
 nansen.save('output.mat', data);
