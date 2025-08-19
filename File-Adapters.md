@@ -2,7 +2,7 @@
 
 ## Overview
 
-FileAdapters provide a unified interface for reading and writing different file formats in nansen. They automatically handle format detection and provide consistent `nansen.load()` and `nansen.save()` functions regardless of the underlying file type.
+FileAdapters provide a unified interface for reading and writing different file formats in NANSEN. They automatically handle format detection and provide consistent `nansen.load()` and `nansen.save()` functions regardless of the underlying file type.
 
 ---
 
@@ -12,8 +12,6 @@ FileAdapters provide a unified interface for reading and writing different file 
 
 Learn how to use FileAdapters to load and save data in just a few steps.
 
-Each file is mapped to a file adapter. This is defined in a configuration file (JSON? Matlab?).
-
 #### Loading Your First File
 ```matlab
 % Load any supported file format
@@ -22,6 +20,8 @@ data = nansen.load('mydata.roi');
 % Check what's in your data
 disp(data)
 ```
+Note: in this example 'mydata.roi' has already been mapped to a File Adapter (specified in JSON XXXX). 
+For new files, we can select the File Adapter or create a new one (see Creating Your First FileAdapter)
 
 #### Saving Data
 ```matlab
