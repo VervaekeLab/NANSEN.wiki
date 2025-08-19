@@ -1,16 +1,14 @@
-# File Adapters
-
-## Overview
+# Overview
 
 FileAdapters provide a unified interface for reading and writing different file formats in NANSEN. They automatically handle format detection and provide consistent `nansen.load()` and `nansen.save()` functions regardless of the underlying file type.
 
 ---
 
-## Tutorials
+# Tutorials
 
-### Getting Started with FileAdapters
+## Getting Started with FileAdapters
 
-#### Loading Your First File
+### Loading Your First File
 ```matlab
 % Load any supported file format
 data = nansen.load('mydata.roi');
@@ -21,7 +19,7 @@ disp(data)
 Note: in this example 'mydata.roi' has already been mapped to a File Adapter (specified in JSON XXXX). 
 For new files, we can select the File Adapter or create a new one (see Creating Your First FileAdapter)
 
-#### Working with Specific Adapters
+### Working with Specific Adapters
 ```matlab
 % Create a specific file adapter for more control
 adapter = nansen.dataio.createFileAdapter('data.roi');
@@ -33,11 +31,11 @@ if adapter.canWrite()
 end
 ```
 
-### Creating Your First FileAdapter
+## Creating Your First FileAdapter
 
 This tutorial walks you through creating a custom FileAdapter for a simple CSV-like format with JSON metadata.
 
-#### Example File Format
+### Example File Format
 
 Let's create an adapter for files with this structure:
 
@@ -57,7 +55,7 @@ Let's create an adapter for files with this structure:
 }
 ```
 
-#### Step 1: Register the Adapter Interactively
+### Step 1: Register the Adapter Interactively
 
 ```matlab
 % Open the interactive registration dialog
@@ -70,7 +68,7 @@ This opens a dialog where you fill in:
 - **Data Type**: TimeSeriesData  
 - **Description**: JSON format with metadata and numeric data
 
-#### Step 2: Implement the Read Function
+### Step 2: Implement the Read Function
 
 After registration, MATLAB automatically creates this structure:
 ```
@@ -105,7 +103,7 @@ function data = read(filename)
 end
 ```
 
-#### Step 3: Test Your Adapter
+### Step 3: Test Your Adapter
 
 ```matlab
 % Test with the example file
@@ -116,7 +114,7 @@ disp(data.metadata)
 plot(data.time, data.channels.voltage)
 ```
 
-#### Step 4: Add Write Support (Optional)
+### Step 4: Add Write Support (Optional)
 
 Create `write.m` in the same directory:
 
@@ -148,7 +146,7 @@ function write(filename, data)
 end
 ```
 
-### Saving Data
+## Saving Data
 ```matlab
 % Save data in any supported format
 nansen.save('output.mat', data);
@@ -160,9 +158,9 @@ nansen.save('output.json', data);
 
 ---
 
-## How-to Guides
+# How-to Guides
 
-### How to Register a FileAdapter Programmatically
+## How to Register a FileAdapter Programmatically
 
 ```matlab
 % Create the adapter directory structure
@@ -189,7 +187,7 @@ fclose(fid);
 nansen.dataio.discoverAdapters();
 ```
 
-### How to Handle File Format Variations
+## How to Handle File Format Variations
 
 When your file format has multiple variations, use optional parameters:
 
@@ -220,7 +218,7 @@ function data = read(filename, options)
 end
 ```
 
-### How to Add Metadata Support
+## How to Add Metadata Support
 
 ```matlab
 function data = read(filename)
@@ -242,14 +240,14 @@ function data = read(filename)
 end
 ```
 
-### How to Share Your FileAdapter
+## How to Share Your FileAdapter
 
-#### Method 1: File Exchange Package
+### Method 1: File Exchange Package
 1. Create a toolbox package including your `+AdapterName` directory
 2. Add installation instructions
 3. Upload to MATLAB File Exchange
 
-#### Method 2: GitHub Repository
+### Method 2: GitHub Repository
 1. Create repository with your adapter directory
 2. Add README with installation instructions
 3. Include example files and tests
@@ -271,11 +269,11 @@ MyFormatAdapter/
 
 ---
 
-## Reference
+# Reference
 
-### Core Functions
+## Core Functions
 
-#### `nansen.load(filename, options)`
+### `nansen.load(filename, options)`
 Load data from any supported file format.
 
 **Syntax:**
@@ -319,7 +317,7 @@ nansen.save('output.mat', data);
 nansen.save('output.roi', data, Overwrite=true);
 ```
 
-#### `nansen.dataio.createFileAdapter(filename, options)`
+### `nansen.dataio.createFileAdapter(filename, options)`
 Create FileAdapter instance for manual control.
 
 **Syntax:**
@@ -336,7 +334,7 @@ adapter = nansen.dataio.createFileAdapter(filename, Name=Value)
 **Returns:**
 - `adapter`: FileAdapter instance
 
-#### `nansen.dataio.registerInteractive()`
+### `nansen.dataio.registerInteractive()`
 Open interactive dialog for registering new FileAdapters.
 
 **Syntax:**
@@ -346,7 +344,7 @@ nansen.dataio.registerInteractive()
 
 Opens a GUI dialog for entering adapter configuration.
 
-#### `nansen.dataio.listSupported()`
+### `nansen.dataio.listSupported()`
 List all supported file formats.
 
 **Syntax:**
@@ -358,33 +356,33 @@ nansen.dataio.listSupported()  % Display in command window
 **Returns:**
 - `formats` (table): Table with Extension, DataType, Description, Language columns
 
-### FileAdapter Methods
+## FileAdapter Methods
 
-#### `adapter.load()`
+### `adapter.load()`
 Load data from file.
 
 **Returns:**
 - `data`: File contents in appropriate MATLAB format
 
-#### `adapter.save(data)`
+### `adapter.save(data)`
 Save data to file.
 
 **Parameters:**
 - `data`: Data to save
 
-#### `adapter.canWrite()`
+### `adapter.canWrite()`
 Check if adapter supports writing.
 
 **Returns:**
 - `tf` (logical): True if writing supported
 
-#### `adapter.hasView()`
+### `adapter.hasView()`
 Check if adapter supports viewing.
 
 **Returns:**
 - `tf` (logical): True if viewing supported
 
-#### `adapter.view()`
+### `adapter.view()`
 Open file in appropriate viewer.
 
 #### `adapter.getInfo()`
@@ -393,7 +391,7 @@ Get adapter information.
 **Returns:**
 - `info` (struct): Adapter metadata
 
-### FileAdapter Directory Structure
+## FileAdapter Directory Structure
 
 ```
 +AdapterName/
@@ -403,7 +401,7 @@ Get adapter information.
 └── view.m              % View function (optional)
 ```
 
-#### Configuration Schema (`fileadapter.json`)
+### Configuration Schema (`fileadapter.json`)
 
 ```json
 {
@@ -419,9 +417,9 @@ Get adapter information.
 
 ---
 
-## Explanation
+# Explanation
 
-### FileAdapter Architecture
+## FileAdapter Architecture
 
 FileAdapters use a plugin architecture where each adapter is a self-contained package that nansen discovers automatically. This design provides:
 
@@ -430,15 +428,15 @@ FileAdapters use a plugin architecture where each adapter is a self-contained pa
 **Discoverability**: Adapters are found automatically based on directory structure
 **Consistency**: All adapters provide the same interface
 
-### Discovery Mechanism
+## Discovery Mechanism
 
 nansen discovers FileAdapters by scanning for directories matching the pattern `+AdapterName/` that contain a `fileadapter.json` configuration file. The presence of `read.m`, `write.m`, and `view.m` files is detected automatically.
 
-### Cross-Language Support
+## Cross-Language Support
 
 FileAdapters use JSON configuration files that can be read by multiple languages, enabling a `nansen_python` package to use the same adapter ecosystem. The configuration format is language-agnostic while the implementation functions are language-specific.
 
-### Function vs Class-Based Adapters
+## Function vs Class-Based Adapters
 
 **Function-based adapters** (recommended) use simple MATLAB functions and are easier to create and maintain. They're suitable for most file formats.
 
