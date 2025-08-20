@@ -1,3 +1,116 @@
+---
+
+# How-to Guides
+
+## How to Register a FileAdapter Programmatically
+
+```matlab
+% Create the adapter directory structure
+adapterName = 'MyFormat';
+adapterDir = fullfile('+', adapterName);
+mkdir(adapterDir);
+
+% Create configuration
+config = struct();
+config.name = 'MyFormat';
+config.extensions = {'myformat'};
+config.dataType = 'TimeSeriesData';
+config.description = 'JSON format with metadata';
+
+% Save configuration
+configFile = fullfile(adapterDir, 'fileadapter.json');
+jsonText = jsonencode(config, 'PrettyPrint', true);
+
+fid = fopen(configFile, 'w');
+fprintf(fid, '%s', jsonText);
+fclose(fid);
+
+% Register with nansen
+nansen.dataio.discoverAdapters();
+```
+
+## How to Handle File Format Variations
+
+When your file format has multiple variations, use optional parameters:
+
+```matlab
+function data = read(filename, options)
+    arguments
+        filename char
+        options.Version char = 'auto'
+        options.Encoding char = 'UTF-8'
+    end
+    
+    % Detect version if auto
+    if strcmp(options.Version, 'auto')
+        version = detectVersion(filename);
+    else
+        version = options.Version;
+    end
+    
+    % Handle different versions
+    switch version
+        case 'v1'
+            data = readV1Format(filename);
+        case 'v2'
+            data = readV2Format(filename);
+        otherwise
+            error('Unsupported version: %s', version);
+    end
+end
+```
+
+## How to Add Metadata Support
+
+```matlab
+function data = read(filename)
+    % Read your data format
+    rawData = readYourFormat(filename);
+    
+    % Add file metadata
+    fileInfo = dir(filename);
+    data.metadata.filename = filename;
+    data.metadata.fileSize = fileInfo.bytes;
+    data.metadata.dateModified = fileInfo.datenum;
+    data.metadata.loadedAt = datetime('now');
+    
+    % Add format-specific metadata
+    data.metadata.formatVersion = detectFormatVersion(rawData);
+    data.metadata.checksum = calculateChecksum(rawData);
+    
+    data.content = rawData;
+end
+```
+
+## How to Share Your FileAdapter
+
+### Method 1: File Exchange Package
+1. Create a toolbox package including your `+AdapterName` directory
+2. Add installation instructions
+3. Upload to MATLAB File Exchange
+
+### Method 2: GitHub Repository
+1. Create repository with your adapter directory
+2. Add README with installation instructions
+3. Include example files and tests
+
+Repository structure:
+```
+MyFormatAdapter/
+├── README.md
+├── +MyFormat/
+│   ├── fileadapter.json
+│   ├── read.m
+│   └── write.m
+├── examples/
+│   ├── sample_data.myformat
+│   └── basic_usage.m
+└── tests/
+    └── test_MyFormat.m
+```
+
+---
+
 # Reference
 
 ## Core Functions
