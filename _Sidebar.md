@@ -25,7 +25,7 @@
 * [Session objects](Session-Objects)
 * [Session methods](Session-Methods)
 * [File adapters](File-Adapters---Part-2-Advanced)
-* [Image stack](ImageStack)
+* [Image stack](ImageStack)
 * [Image stack processor](ImageStackProcessor)
 
 ### How-to guides
