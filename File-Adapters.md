@@ -4,12 +4,11 @@ FileAdapters are easily extensible: users can add support for new formats and sh
 ## Getting started with file adapters
 
 ### Loading your first file
-> [!WARNING]
-> `nansen.load` is not implemented yet
 
 ```matlab
-% Load any supported file format
-data = nansen.load('mydata.roi');
+% Load a supported file format
+exampleFilePath = nansen.getExampleFile('data.example');
+data = nansen.load(exampleFilePath);
 
 % Check what's in your data
 disp(data)
