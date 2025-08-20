@@ -8,7 +8,7 @@
 
 ## Tutorials
 ### Concept tutorials
-* [File Adapters](File-Adapters---Part-1-Tutorial)
+* [File Adapters](File-Adapters-‐-Part-1-Tutorial)
 
 ### Interactive tutorials
 * [Two-Photon demo with examples data](Tutorial---Two‐photon-Quickstart)
