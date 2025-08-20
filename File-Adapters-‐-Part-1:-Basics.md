@@ -4,11 +4,9 @@ FileAdapters provide a unified interface for reading and writing different file 
 
 ---
 
-# Tutorials
+# Getting Started with FileAdapters
 
-## Getting Started with FileAdapters
-
-### Loading Your First File
+## Loading Your First File
 ```matlab
 % Load any supported file format
 data = nansen.load('mydata.roi');
@@ -19,7 +17,7 @@ disp(data)
 Note: in this example 'mydata.roi' has already been mapped to a File Adapter (specified in JSON XXXX). 
 For new files, we can select the File Adapter or create a new one (see Creating Your First FileAdapter)
 
-### Working with Specific Adapters
+## Working with Specific Adapters
 ```matlab
 % Create a specific file adapter for more control
 adapter = nansen.dataio.createFileAdapter('data.roi');
@@ -31,11 +29,11 @@ if adapter.canWrite()
 end
 ```
 
-## Creating Your First FileAdapter
+# Creating Your First FileAdapter
 
 This tutorial walks you through creating a custom FileAdapter for a simple CSV-like format with JSON metadata.
 
-### Example File Format
+## Example File Format
 
 Let's create an adapter for files with this structure:
 
@@ -55,7 +53,7 @@ Let's create an adapter for files with this structure:
 }
 ```
 
-### Step 1: Register the Adapter Interactively
+## Step 1: Register the Adapter Interactively
 
 ```matlab
 % Open the interactive registration dialog
@@ -68,7 +66,7 @@ This opens a dialog where you fill in:
 - **Data Type**: TimeSeriesData  
 - **Description**: JSON format with metadata and numeric data
 
-### Step 2: Implement the Read Function
+## Step 2: Implement the Read Function
 
 After registration, MATLAB automatically creates this structure:
 ```
@@ -103,7 +101,7 @@ function data = read(filename)
 end
 ```
 
-### Step 3: Test Your Adapter
+## Step 3: Test Your Adapter
 
 ```matlab
 % Test with the example file
@@ -114,7 +112,7 @@ disp(data.metadata)
 plot(data.time, data.channels.voltage)
 ```
 
-### Step 4: Add Write Support (Optional)
+## Step 4: Add Write Support (Optional)
 
 Create `write.m` in the same directory:
 
@@ -146,7 +144,7 @@ function write(filename, data)
 end
 ```
 
-## Saving Data
+# Saving Data
 ```matlab
 % Save data in any supported format
 nansen.save('output.mat', data);
