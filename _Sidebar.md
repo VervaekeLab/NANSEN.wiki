@@ -1,29 +1,39 @@
 ## [Home](Home)
 
 ## Overview and Getting Started
-* [Quick start guide](Quick-start-guide)
-* [Why use quality metrics?](Why-use-quality-metrics%3F)
+* [Overview](Basic-Concepts)
+* [Getting started](getting-started)
 * [Installation](Installation)
-* [Recommended pre-processing and data acquisition](Recommended-pre-processing)
+* [Keyboard shortcuts](Keyboard-Shortcuts)
 
 ## Tutorials
+### Concept tutorials
+* [File Adapters](File-Adapters---Part-1:-Tutorial)
 
-### Interactive Tutorials
-* [Overview of quality metrics and options](Overview-of-quality-metrics-and-options)
-* [Detailed overview of quality metrics](Detailed-overview-of-quality-metrics)
-* [List of all quality metrics and parameters](List-of-all-quality-metrics-and-parameters)
-* [Summary output plots](Summary-output-plots)
-* [Guide to bombcell's GUI](Guide-to-bombcell's-GUI)
-* [Using bombcell with phy](Compatibility-with-phy)
+### Interactive tutorials
+* [Two-Photon demo with examples data](Tutorial---Two‐photon-Quickstart)
+* [Brain Observatory Visual Coding (2P)](Tutorial---Brain-Observatory-Visual-Coding-2‐Photon)
+* [Creating your own dataset project](Tutorial:-Create-dataset-project)
 
-### Ephys properties and classifying cells 
-* [Guide to bombcell's ephys properties](Guide-to-bombcell's-ephys-properties)
-* [Classifying cell types](Classifying-cell-types)
+## Apps
+* [Imviewer](App---Imviewer)
+* [Roi manager](App---Roimanager)
+* [Roi classifier](App---Roi-Classifier)
+
+### Concepts
+* [Session table](Session-Table)
+* [Session objects](Session-Objects)
+* [Session methods](Session-Methods)
+* [File adapters](File-Adapters-‐-Part-2:-Advanced)
+* [Image stack](ImageStack)
+* [Image stack processor](ImageStackProcessor)
+
+### How-to guides
+* [Register rois over multiple days](Multi‐Session-Roi-Registration)
+
+
+### Reference (Coming soon)
 
 ### Troubleshooting and other resources
-* [Troubleshooting: common errors](Troubleshooting)
-* [Example studies that use bombcell](Example-studies-that-use-bombcell)
-* [Important changes log](Important-changes-log)
-* [Other ephys utilities](Other-ephys-utilities)
-* [Contact us](Contact-us)
-* [Support and citing](Support-and-citing)
+* [Frequently asked questions](FAQ)
+* [External toolbox integrations](External-toolbox-integrations)
