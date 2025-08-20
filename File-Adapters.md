@@ -1,5 +1,4 @@
-A **FileAdapter** is a plugin that defines how NANSEN reads and writes a specific file format.  
-FileAdapters let you load and save data from different formats using simple, consistent commands—`nansen.load()` and `nansen.save()`—no matter which file type you’re working with. An internal registry matches each file to the appropriate adapter automatically.  
+A **FileAdapter** is a plugin that defines how NANSEN reads and writes a specific file format. FileAdapters let you load and save data from different formats using simple, consistent commands—`nansen.load()` and `nansen.save()`—no matter which file type you’re working with. An internal registry matches each file to the appropriate adapter automatically. 
 FileAdapters are easily extensible: users can add support for new formats and share them with others.
 
 ## Getting started with file adapters
@@ -19,17 +18,17 @@ disp(data)
 > In this example 'mydata.roi' has already been mapped to a File Adapter (specified in JSON XXXX). 
 > For new files, we can select the File Adapter or create a new one (see Creating Your First FileAdapter)
 
-## Working with specific adapters
+### Working with specific adapters
 ```matlab
 % Use a specific file adapter for more control
 data = nansen.load('mydata.roi', 'FileAdapter', mynamespace.myCustomRoiFileAdapter);
 ```
 
-# Creating Your First FileAdapter
+## Creating your first file adapter
 
 This tutorial walks you through creating a custom FileAdapter for a simple CSV-like format with JSON metadata.
 
-## Example File Format
+### Example file format
 
 Let's create an adapter for files with this structure:
 
@@ -49,7 +48,7 @@ Let's create an adapter for files with this structure:
 }
 ```
 
-## Step 1: Register the adapter interactively
+### Step 1: Register the adapter interactively
 > [!WARNING]
 > `nansen.ui.createFileAdapter` currently exists under a different name
 
@@ -64,7 +63,7 @@ This opens a dialog where you fill in:
 - **Data Type**: TimeSeriesData (MATLAB class of returned data)
 - **Description**: JSON format with metadata and numeric data
 
-## Step 2: Implement the Read Function
+### Step 2: Implement the read function
 
 > [!WARNING]
 > Currently a file adapter is only implemented via classes. function + json implementation is under development
@@ -102,7 +101,7 @@ function data = read(filename)
 end
 ```
 
-## Step 3: Test Your Adapter
+### Step 3: Test your adapter
 
 ```matlab
 % Test with the example file
@@ -113,7 +112,7 @@ disp(data.metadata)
 plot(data.time, data.channels.voltage)
 ```
 
-## Step 4: Add Write Support (Optional)
+### Step 4: Add Write Support (Optional)
 
 Create `write.m` in the same directory:
 
@@ -145,7 +144,7 @@ function write(filename, data)
 end
 ```
 
-# Saving Data
+## Saving data
 ```matlab
 % Save data in any supported format
 nansen.save('output.mat', data);
