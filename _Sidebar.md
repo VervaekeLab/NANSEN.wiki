@@ -1,19 +1,19 @@
-## [Home](Home)
+## [Overview](Home)
 
-## Overview and Getting Started
-* [Overview](Basic-Concepts)
+## Getting Started
+* [Basics](Basic-Concepts)
 * [Getting started](getting-started)
 * [Installation](Installation)
 * [Keyboard shortcuts](Keyboard-Shortcuts)
 
 ## Tutorials
 ### Concept tutorials
-* [File Adapters](File-Adapters---Part-1:-Tutorial)
+* [File Adapters](File-Adapters---Part-1-Tutorial)
 
 ### Interactive tutorials
 * [Two-Photon demo with examples data](Tutorial---Two‐photon-Quickstart)
 * [Brain Observatory Visual Coding (2P)](Tutorial---Brain-Observatory-Visual-Coding-2‐Photon)
-* [Creating your own dataset project](Tutorial:-Create-dataset-project)
+* [Creating your own dataset project](Tutorial-Create-dataset-project)
 
 ## Apps
 * [Imviewer](App---Imviewer)
@@ -24,7 +24,7 @@
 * [Session table](Session-Table)
 * [Session objects](Session-Objects)
 * [Session methods](Session-Methods)
-* [File adapters](File-Adapters-‐-Part-2:-Advanced)
+* [File adapters](File-Adapters---Part-2-Advanced)
 * [Image stack](ImageStack)
 * [Image stack processor](ImageStackProcessor)
 
