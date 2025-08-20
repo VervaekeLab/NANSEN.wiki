@@ -1,5 +1,34 @@
 ---
 
+# Explanation
+
+## FileAdapter Architecture
+
+FileAdapters use a plugin architecture where each adapter is a self-contained package that nansen discovers automatically. This design provides:
+
+**Modularity**: Each file format is handled independently
+**Extensibility**: New formats can be added without modifying core nansen code  
+**Discoverability**: Adapters are found automatically based on directory structure
+**Consistency**: All adapters provide the same interface
+
+## Discovery Mechanism
+
+nansen discovers FileAdapters by scanning for directories matching the pattern `+AdapterName/` that contain a `fileadapter.json` configuration file. The presence of `read.m`, `write.m`, and `view.m` files is detected automatically.
+
+## Cross-Language Support
+
+FileAdapters use JSON configuration files that can be read by multiple languages, enabling a `nansen_python` package to use the same adapter ecosystem. The configuration format is language-agnostic while the implementation functions are language-specific.
+
+## Function vs Class-Based Adapters
+
+**Function-based adapters** (recommended) use simple MATLAB functions and are easier to create and maintain. They're suitable for most file formats.
+
+**Class-based adapters** are used for complex formats requiring state management, caching, or advanced features. They inherit from `nansen.dataio.FileAdapter`.
+
+The discovery system automatically detects which approach an adapter uses based on the directory structure.
+
+---
+
 # How-to Guides
 
 ## How to Register a FileAdapter Programmatically
@@ -256,32 +285,3 @@ Get adapter information.
     "language": "matlab"
 }
 ```
-
----
-
-# Explanation
-
-## FileAdapter Architecture
-
-FileAdapters use a plugin architecture where each adapter is a self-contained package that nansen discovers automatically. This design provides:
-
-**Modularity**: Each file format is handled independently
-**Extensibility**: New formats can be added without modifying core nansen code  
-**Discoverability**: Adapters are found automatically based on directory structure
-**Consistency**: All adapters provide the same interface
-
-## Discovery Mechanism
-
-nansen discovers FileAdapters by scanning for directories matching the pattern `+AdapterName/` that contain a `fileadapter.json` configuration file. The presence of `read.m`, `write.m`, and `view.m` files is detected automatically.
-
-## Cross-Language Support
-
-FileAdapters use JSON configuration files that can be read by multiple languages, enabling a `nansen_python` package to use the same adapter ecosystem. The configuration format is language-agnostic while the implementation functions are language-specific.
-
-## Function vs Class-Based Adapters
-
-**Function-based adapters** (recommended) use simple MATLAB functions and are easier to create and maintain. They're suitable for most file formats.
-
-**Class-based adapters** are used for complex formats requiring state management, caching, or advanced features. They inherit from `nansen.dataio.FileAdapter`.
-
-The discovery system automatically detects which approach an adapter uses based on the directory structure.
