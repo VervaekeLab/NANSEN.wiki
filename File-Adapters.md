@@ -1,14 +1,12 @@
-# Overview
+A **FileAdapter** is a plugin that defines how NANSEN reads and writes a specific file format.  
+FileAdapters let you load and save data from different formats using simple, consistent commands—`nansen.load()` and `nansen.save()`—no matter which file type you’re working with. An internal registry matches each file to the appropriate adapter automatically.  
+FileAdapters are easily extensible: users can add support for new formats and share them with others.
 
-FileAdapters provide a unified interface for reading and writing different file formats in NANSEN. They automatically handle format detection and provide consistent `nansen.load()` and `nansen.save()` functions regardless of the underlying file type.
+## Getting started with file adapters
 
----
-
-# Getting Started with FileAdapters
-
-## Loading Your First File
+### Loading your first file
 > [!WARNING]
-`nansen.load` is not implemented yet
+> `nansen.load` is not implemented yet
 
 ```matlab
 % Load any supported file format
@@ -21,19 +19,10 @@ disp(data)
 > In this example 'mydata.roi' has already been mapped to a File Adapter (specified in JSON XXXX). 
 > For new files, we can select the File Adapter or create a new one (see Creating Your First FileAdapter)
 
-## Working with Specific Adapters
-> [!WARNING]
-`nansen.dataio.getFileAdapter` is not implemented yet
-
+## Working with specific adapters
 ```matlab
-% Create a specific file adapter for more control
-adapter = nansen.dataio.getFileAdapter('data.roi');
-data = adapter.load();
-
-% Check adapter capabilities
-if adapter.canWrite()
-    adapter.save(modifiedData);
-end
+% Use a specific file adapter for more control
+data = nansen.load('mydata.roi', 'FileAdapter', mynamespace.myCustomRoiFileAdapter);
 ```
 
 # Creating Your First FileAdapter
@@ -44,8 +33,8 @@ This tutorial walks you through creating a custom FileAdapter for a simple CSV-l
 
 Let's create an adapter for files with this structure:
 
+`example_data.myformat`
 ```json
-// example_data.myformat
 {
   "metadata": {
     "description": "Sample time series data",
@@ -60,20 +49,25 @@ Let's create an adapter for files with this structure:
 }
 ```
 
-## Step 1: Register the Adapter Interactively
+## Step 1: Register the adapter interactively
+> [!WARNING]
+> `nansen.ui.createFileAdapter` currently exists under a different name
 
 ```matlab
 % Open the interactive registration dialog
-nansen.dataio.registerInteractive();
+nansen.ui.createFileAdapter();
 ```
 
 This opens a dialog where you fill in:
 - **Name**: MyFormat
-- **Extensions**: myformat
-- **Data Type**: TimeSeriesData  
+- **File Extensions**: myformat
+- **Data Type**: TimeSeriesData (MATLAB class of returned data)
 - **Description**: JSON format with metadata and numeric data
 
 ## Step 2: Implement the Read Function
+
+> [!WARNING]
+> Currently a file adapter is only implemented via classes. function + json implementation is under development
 
 After registration, MATLAB automatically creates this structure:
 ```

@@ -8,10 +8,10 @@
 
 ## Tutorials
 ### Concept tutorials
-* [File Adapters](File-Adapters-‐-Part-1-Tutorial)
+* [File Adapters](File-Adapters)
 
 ### Interactive tutorials
-* [Two-Photon demo with examples data](Tutorial-‐-Two‐photon-Quickstart)
+* [Two-Photon demo with example data](Tutorial-‐-Two‐photon-Quickstart)
 * [Brain Observatory Visual Coding (2P)](Tutorial-‐-Brain-Observatory-Visual-Coding-2‐Photon)
 * [Creating your own dataset project](Tutorial-Create-dataset-project)
 
