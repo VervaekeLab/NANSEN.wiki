@@ -7,6 +7,9 @@ FileAdapters provide a unified interface for reading and writing different file 
 # Getting Started with FileAdapters
 
 ## Loading Your First File
+> [!WARNING]
+`nansen.load` is not implemented yet
+
 ```matlab
 % Load any supported file format
 data = nansen.load('mydata.roi');
@@ -14,13 +17,17 @@ data = nansen.load('mydata.roi');
 % Check what's in your data
 disp(data)
 ```
-Note: in this example 'mydata.roi' has already been mapped to a File Adapter (specified in JSON XXXX). 
-For new files, we can select the File Adapter or create a new one (see Creating Your First FileAdapter)
+> [!NOTE] 
+> In this example 'mydata.roi' has already been mapped to a File Adapter (specified in JSON XXXX). 
+> For new files, we can select the File Adapter or create a new one (see Creating Your First FileAdapter)
 
 ## Working with Specific Adapters
+> [!WARNING]
+`nansen.dataio.getFileAdapter` is not implemented yet
+
 ```matlab
 % Create a specific file adapter for more control
-adapter = nansen.dataio.createFileAdapter('data.roi');
+adapter = nansen.dataio.getFileAdapter('data.roi');
 data = adapter.load();
 
 % Check adapter capabilities
