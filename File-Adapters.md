@@ -51,12 +51,10 @@ Let's create an adapter for files with this structure:
 ```
 
 ### Step 1: Register the adapter interactively
-> [!WARNING]
-> `nansen.ui.createFileAdapter` currently exists under a different name
 
 ```matlab
 % Open the interactive registration dialog
-nansen.ui.createFileAdapter();
+nansen.interactive.createFileAdapter();
 ```
 
 This opens a dialog where you fill in:
