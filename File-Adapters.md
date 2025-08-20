@@ -1,3 +1,6 @@
+> [!CAUTION]
+> Work in progress - not functional yet
+
 A **FileAdapter** is a plugin that defines how NANSEN reads and writes a specific file format. FileAdapters let you load and save data from different formats using simple, consistent commands—`nansen.load()` and `nansen.save()`—no matter which file type you’re working with. An internal registry matches each file to the appropriate adapter automatically. 
 FileAdapters are easily extensible: users can add support for new formats and share them with others.
 
