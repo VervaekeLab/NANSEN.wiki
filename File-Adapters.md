@@ -10,23 +10,138 @@ FileAdapters are easily extensible: users can add support for new formats and sh
 
 ```matlab
 % Load a supported file format
-exampleFilePath = nansen.getExampleFile('data.example');
-data = nansen.load(exampleFilePath);
+data = nansen.load('patients.mat');
 
 % Check what's in your data
-disp(data)
+data
 ```
+
+\>>
+```text
+data = 
+
+  struct with fields:
+
+                      Gender: {100×1 cell}
+                    LastName: {100×1 cell}
+                         Age: [100×1 double]
+                      Weight: [100×1 double]
+                      Smoker: [100×1 logical]
+                    Systolic: [100×1 double]
+                   Diastolic: [100×1 double]
+                      Height: [100×1 double]
+                    Location: {100×1 cell}
+    SelfAssessedHealthStatus: {100×1 cell}
+
+```
+
 > [!NOTE] 
-> In this example 'mydata.roi' has already been mapped to a File Adapter (specified in JSON XXXX). 
+> In this example NANSEN is using a file adapter that simply wraps MATLAB's load function to load a file with `.mat` extension. 
 > For new files, we can select the File Adapter or create a new one (see Creating Your First FileAdapter)
 
-### Working with specific adapters
+Let's try another file format. The `patients` demo file is also available as an excel file:
 ```matlab
-% Use a specific file adapter for more control
-data = nansen.load('mydata.roi', 'FileAdapter', mynamespace.myCustomRoiFileAdapter);
+% Load a supported file format
+data = nansen.load('patients.xls');
+
+% Check what's in your data
+data
 ```
 
+```text
+data =
+
+  100×10 table
+
+      LastName         Gender      Age              Location               Height    Weight    Smoker    Systolic    Diastolic    SelfAssessedHealthStatus
+    _____________    __________    ___    _____________________________    ______    ______    ______    ________    _________    ________________________
+
+    {'Smith'    }    {'Male'  }    38     {'County General Hospital'  }      71       176      true        124          93             {'Excellent'}      
+    {'Johnson'  }    {'Male'  }    43     {'VA Hospital'              }      69       163      false       109          77             {'Fair'     }      
+    {'Williams' }    {'Female'}    38     {'St. Mary's Medical Center'}      64       131      false       125          83             {'Good'     }      
+    {'Jones'    }    {'Female'}    40     {'VA Hospital'              }      67       133      false       117          75             {'Fair'     }      
+    {'Brown'    }    {'Female'}    49     {'County General Hospital'  }      64       119      false       122          80             {'Good'     }      
+    {'Davis'    }    {'Female'}    46     {'St. Mary's Medical Center'}      68       142      false       121          70             {'Good'     }      
+    {'Miller'   }    {'Female'}    33     {'VA Hospital'              }      64       142      true        130          88             {'Good'     }      
+
+          :              :          :                   :                    :         :         :          :            :                   :            
+```
+
+The core NANSEN toolbox supports a set of builtin file adapters. We can check out the list of available file adapters:
+```matlab
+nansen.dataio.listFileAdapters()
+```
+\>>
+> [!WARNING]
+> This needs to be updated, should only show core adapters
+
+
+```text
+            FileAdapterName                                        FunctionName                                         SupportedFileTypes                     DataType             IsDynamic
+    _______________________________    _____________________________________________________________________    ___________________________________    _________________________    _________
+
+    "ExcelFile"                        "nansen.module.general.core.fileadapter.ExcelFile"                       ".xls"                                 "table"                        true   
+    "MatFile"                          "nansen.module.general.core.fileadapter.MatFile"                         ".mat"                                 "struct"                       true   
+    "AxonaEEG"                         "lensjo2025.fileadapter.AxonaEEG"                                        ".eeg, .egf"                           "struct"                       false  
+    "BehaviorTable"                    "lensjo2025.fileadapter.BehaviorTable"                                   ".txt"                                 "timetable"                    false  
+    "Suite2pFovCorrelationImage"       "lensjo2025.fileadapter.Suite2pFovCorrelationImage"                      ".npy"                                 "ImageStack"                   false  
+    "Suite2pFovMeanProjectionImage"    "lensjo2025.fileadapter.Suite2pFovMeanProjectionImage"                   ".npy"                                 "nansen.stack.ImageStack"      false  
+    "Suite2pOps"                       "lensjo2025.fileadapter.Suite2pOps"                                      ".npy"                                 "struct"                       false  
+    "Suite2pSignals"                   "lensjo2025.fileadapter.Suite2pSignals"                                  ".npy"                                 "timetable"                    false  
+    "ChiatahDemoFile"                  "nansen.module.ophys.twophoton.fileadapter.ChiatahDemoFile"              "h5"                                   "ImageStack"                   false  
+    "ImageStack"                       "nansen.module.general.core.fileadapter.ImageStack"                      "ini, raw, tif, tiff, avi, h5, tsm"    "ImageStack"                   false  
+    "Numpy2Mat"                        "nansen.module.general.core.fileadapter.Numpy2Mat"                       "npy"                                  "struct"                       false  
+    "RoiGroup"                         "nansen.module.ophys.twophoton.fileadapter.RoiGroup"                     "mat, npy"                             "RoiGroup"                     false  
+    "RoiSignalArray"                   "nansen.module.ophys.twophoton.fileadapter.RoiSignalArray"               "mat"                                  "RoiSignalArray"               false  
+    "ScanImageMultiRoi2PSeries"        "nansen.module.ophys.twophoton.fileadapter.ScanImageMultiRoi2PSeries"    "tif, tiff"                            "ImageStack"                   false  
+    "SciScanXYTSeries"                 "nansen.module.ophys.twophoton.fileadapter.SciScanXYTSeries"             "raw"                                  "ImageStack"                   false  
+```
+
+So what do we do if we have a file type that is not supported or if we want to read our data in a custom way? We create a new file adapter!
+
 ## Creating your first file adapter
+
+Let's revisit the `patients.mat` demo file, and create a file adapter that reads it as a nicely formatted table instead of a structure array.
+```matlab
+nansen.dataio.createFileAdapter(...
+    'Name', 'PatientsTable'
+    'SupportedFileFormat', '.mat', ...
+    'DataType', 'table', ... 
+    'FileExpression', 'patients')
+```
+
+After registration, MATLAB automatically creates this structure:
+```
++MyFormat/
+├── fileadapter.json
+└── read.m          % Opened automatically in editor
+```
+
+Fill in the `read.m` function:
+```
+function data = read(filename)
+%READ Read patients.mat file to a table
+%
+%   data = read(filename) reads a patients .mat file and returns a table
+%   where each row represents patient information.
+
+    S = load(filename);
+    T = struct2table(S);
+
+    stringVars = ["LastName", "Location"];
+    categoricalVars = ["Gender", "SelfAssessedHealthStatus"];
+    
+    for varName = stringVars
+        T.(varName) = string(T.(varName));
+    end
+    for varName = categoricalVars
+        T.(varName) = categorical(T.(varName));
+    end
+    data = T;
+end
+```
+
+
 
 This tutorial walks you through creating a custom FileAdapter for a simple CSV-like format with JSON metadata.
 
@@ -142,6 +257,13 @@ function write(filename, data)
     fprintf(fid, '%s', jsonText);
     fclose(fid);
 end
+```
+
+
+### Working with specific adapters TODO
+```matlab
+% Use a specific file adapter for more control
+data = nansen.load('mydata.roi', 'FileAdapter', mynamespace.myCustomRoiFileAdapter);
 ```
 
 ## Saving data
