@@ -120,7 +120,7 @@ After registration, MATLAB automatically creates this folder:
 ```
 
 Fill in the `read.m` function:
-```
+```matlab
 function data = read(filename)
 %READ Read patients.mat file and output a table
 %
