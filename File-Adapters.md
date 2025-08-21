@@ -37,9 +37,9 @@ data =
 
 > [!NOTE] 
 > In this example NANSEN is using a file adapter that simply wraps MATLAB's load function to load a file with `.mat` extension. 
-> For new files, we can select the File Adapter or create a new one (see Creating Your First FileAdapter)
+> For other file formats, we can use existing file adapters or create new ones (see [Creating your first file adapter](#creating-your-first-file-adapter))
 
-Let's try another file format. The `patients` demo file is also available as an excel file:
+Let's try to load another file format. The `patients` demo file is also available as an excel file:
 ```matlab
 % Load a supported file format
 data = nansen.load('patients.xls');
@@ -109,41 +109,45 @@ nansen.dataio.createFileAdapter(...
     'DataType', 'table', ... 
     'FileExpression', 'patients')
 ```
+> [!TIP]
+> It is also possible to create a FileAdapter interactively using `nansen.interactive.createFileAdapter`
 
-After registration, MATLAB automatically creates this structure:
+After registration, MATLAB automatically creates this folder:
 ```
-+MyFormat/
-├── fileadapter.json
-└── read.m          % Opened automatically in editor
++PatientsTable/
+├── fileadapter.json. % File adapter metadata
+└── read.m            % Opened automatically in editor
 ```
 
 Fill in the `read.m` function:
 ```
 function data = read(filename)
-%READ Read patients.mat file to a table
+%READ Read patients.mat file and output a table
 %
 %   data = read(filename) reads a patients .mat file and returns a table
 %   where each row represents patient information.
 
     S = load(filename);
-    T = struct2table(S);
+    T = struct2table(S); % Convert to table
 
+    % Convert text values to string
     stringVars = ["LastName", "Location"];
-    categoricalVars = ["Gender", "SelfAssessedHealthStatus"];
-    
     for varName = stringVars
         T.(varName) = string(T.(varName));
     end
+
+    % Convert other text values to categoricals
+    categoricalVars = ["Gender", "SelfAssessedHealthStatus"];
     for varName = categoricalVars
         T.(varName) = categorical(T.(varName));
     end
-    data = T;
+
+    data = T; Assign T to the data output
 end
 ```
 
 
-
-This tutorial walks you through creating a custom FileAdapter for a simple CSV-like format with JSON metadata.
+## Creating file adapter for a custom file format
 
 ### Example file format
 
