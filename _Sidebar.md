@@ -20,7 +20,7 @@
 * [Roi manager](App-‐-Roimanager)
 * [Roi classifier](App-‐-Roi-Classifier)
 
-### Concepts
+## Concepts
 * [Session table](Session-Table)
 * [Session objects](Session-Objects)
 * [Session methods](Session-Methods)
@@ -28,12 +28,12 @@
 * [Image stack](ImageStack)
 * [Image stack processor](ImageStackProcessor)
 
-### How-to guides
+## How-to guides
 * [Register rois over multiple days](Multi‐Session-Roi-Registration)
 
 
-### Reference (Coming soon)
+## Reference (Coming soon)
 
-### Troubleshooting and other resources
+## Troubleshooting and other resources
 * [Frequently asked questions](FAQ)
 * [External toolbox integrations](External-toolbox-integrations)
