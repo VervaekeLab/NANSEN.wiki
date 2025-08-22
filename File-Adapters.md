@@ -115,7 +115,7 @@ nansen.createFileAdapter(...
 After registration, MATLAB automatically creates this folder:
 ```
 +PatientsTable/
-├── fileadapter.json. % File adapter metadata
+├── fileadapter.json  % File adapter metadata
 └── read.m            % Opened automatically in editor
 ```
 
@@ -188,6 +188,12 @@ nansen.editFileAdapter('PatientsTable')
 This will change the current working directory in MATLAB into the folder where the file adapter definition is located.
 
 1. Add ".xls" to the SupportedFileTypes in `fileadapter.json`
+```json
+    "SupportedFileTypes": [
+      ".mat",
+      ".xls"
+    ],
+```
 2. Replace line 7-8 in read.m with this snippet
 ```matlab
     if endsWith(filename, '.mat')
