@@ -103,11 +103,11 @@ So what do we do if we have a file type that is not supported or if we want to r
 
 Let's revisit the `patients.mat` demo file, and create a file adapter that reads it as a nicely formatted table instead of a structure array.
 ```matlab
-nansen.dataio.createFileAdapter(...
-    'Name', 'PatientsTable'
-    'SupportedFileFormat', '.mat', ...
+nansen.createFileAdapter(...
+    'Name', 'PatientsTable', ...
+    'SupportedFileTypes', '.mat', ...
     'DataType', 'table', ... 
-    'FileExpression', 'patients')
+    'FileExpression', 'patients');
 ```
 > [!TIP]
 > It is also possible to create a FileAdapter interactively using `nansen.interactive.createFileAdapter`
@@ -130,7 +130,7 @@ function data = read(filename)
     S = load(filename);
     T = struct2table(S); % Convert to table
 
-    % Convert text values to string
+    % Convert text values to strings
     stringVars = ["LastName", "Location"];
     for varName = stringVars
         T.(varName) = string(T.(varName));
@@ -142,10 +142,68 @@ function data = read(filename)
         T.(varName) = categorical(T.(varName));
     end
 
-    data = T; Assign T to the data output
+    data = T; % Assign T to the data output
 end
 ```
+Now we can use the new file adapter to load the same file:
 
+```matlab
+data = nansen.load('patients.mat', 'FileAdapter', 'PatientsTable');
+
+% Display the data
+data
+```
+\>>
+```
+data =
+
+  100×10 table
+
+    Gender     LastName      Age    Weight    Smoker    Systolic    Diastolic    Height             Location              SelfAssessedHealthStatus
+    ______    ___________    ___    ______    ______    ________    _________    ______    ___________________________    ________________________
+
+    Male      "Smith"        38      176      true        124          93          71      "County General Hospital"             Excellent        
+    Male      "Johnson"      43      163      false       109          77          69      "VA Hospital"                         Fair             
+    Female    "Williams"     38      131      false       125          83          64      "St. Mary's Medical Center"           Good             
+    Female    "Jones"        40      133      false       117          75          67      "VA Hospital"                         Fair             
+    Female    "Brown"        49      119      false       122          80          64      "County General Hospital"             Good             
+
+      :            :          :       :         :          :            :          :                    :                            :            
+
+    Male      "Alexander"    25      171      true        128          99          69      "County General Hospital"             Good             
+    Male      "Russell"      44      188      true        124          92          69      "VA Hospital"                         Good             
+    Male      "Griffin"      49      186      false       119          74          70      "County General Hospital"             Fair             
+    Male      "Diaz"         45      172      true        136          93          68      "County General Hospital"             Good             
+    Male      "Hayes"        48      177      false       114          86          66      "County General Hospital"             Fair             
+```
+
+> [!NOTE]
+> Specifying the name-value pair `'FileAdapter', 'PatientsTable'` is optional here, but is shown for demonstration. The file adapter registry should match the new file adapter based on the combination of the filename and the filetype, but sometimes multiple file adapters could exist for a given file type.
+
+### Editing a file adapter.
+We could also use our new file adapter to load the excel file. Let's edit the file adapter:
+```matlab
+nansen.editFileAdapter('PatientsTable')
+```
+This will change the current working directory in MATLAB into the folder where the file adapter definition is located.
+
+1. Add ".xls" to the SupportedFileTypes in `fileadapter.json`
+2. Replace line 7-8 in read.m with this snippet
+```matlab
+    if endsWith(filename, '.mat')
+        S = load(filename);
+        T = struct2table(S); % Convert to 
+    elseif endsWith(filename, '.xls')
+        T = readtable(filename);
+    end
+```
+Now we have a file adapter that can read both .mat and .xls files and present the data in the same way. Try it out
+```matlab
+data = nansen.load('patients.xls', 'FileAdapter', 'PatientsTable');
+
+% Display the data
+data
+```
 
 ## Creating file adapter for a custom file format
 
@@ -261,13 +319,6 @@ function write(filename, data)
     fprintf(fid, '%s', jsonText);
     fclose(fid);
 end
-```
-
-
-### Working with specific adapters TODO
-```matlab
-% Use a specific file adapter for more control
-data = nansen.load('mydata.roi', 'FileAdapter', mynamespace.myCustomRoiFileAdapter);
 ```
 
 ## Saving data
