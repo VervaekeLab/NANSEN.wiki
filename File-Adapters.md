@@ -341,10 +341,10 @@ end
 
 ## Saving data
 ```matlab
-% Save data as mat file format
+% Save data as a mat file
 nansen.save('output.mat', data);
 
-% Save data in a our custom format
+% Save data in your custom format
 nansen.save('output.myformat', data);
 ```
 
