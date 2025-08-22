@@ -1,22 +1,32 @@
-> [!CAUTION]
-> Work in progress - not functional yet
+## Introduction
 
 A **FileAdapter** is a plugin that defines how NANSEN reads and writes a specific file format. FileAdapters let you load and save data from different formats using simple, consistent commands—`nansen.load()` and `nansen.save()`—no matter which file type you’re working with. An internal registry matches each file to the appropriate adapter automatically. 
 FileAdapters are easily extensible: users can add support for new formats and share them with others.
 
+## What you’ll learn
+
+- Load built-in demo data using FileAdapters.
+- Discover which adapters are available in your installation.
+- Create your first custom FileAdapter that returns a consistent table from multiple file types.
+- Extend an adapter to support additional extensions.
+- Save data with `nansen.save`.
+
 ## Getting started with file adapters
 
-### Loading your first file
+### Load your first file (MAT)
 
 ```matlab
-% Load a supported file format
+% Load a supported file format using NANSEN
 data = nansen.load('patients.mat');
 
-% Check what's in your data
+% Check what's in the data
 data
 ```
 
-\>>
+<details>
+
+<summary>You should see a MATLAB struct with fields like Gender, LastName, Age, etc.</summary>
+
 ```text
 data = 
 
@@ -34,19 +44,25 @@ data =
     SelfAssessedHealthStatus: {100×1 cell}
 
 ```
+</details>
+
 
 > [!NOTE] 
-> In this example NANSEN is using a file adapter that simply wraps MATLAB's load function to load a file with `.mat` extension. 
-> For other file formats, we can use existing file adapters or create new ones (see [Creating your first file adapter](#creating-your-first-file-adapter))
+> In this example, NANSEN uses a MatFile adapter that wraps MATLAB’s load to read .mat files. For other file formats, we can use existing file adapters or create new ones (see [Creating your first file adapter](#creating-your-first-file-adapter))
+
+### Load another format (Excel)
 
 Let's try to load another file format. The `patients` demo file is also available as an excel file:
 ```matlab
-% Load a supported file format
+% Load another supported file format
 data = nansen.load('patients.xls');
 
-% Check what's in your data
+% Inspect the returned data
 data
 ```
+<details>
+
+<summary>You should see a 100×10 table with the same variables.</summary>
 
 ```text
 data =
@@ -67,14 +83,15 @@ data =
           :              :          :                   :                    :         :         :          :            :                   :            
 ```
 
+</details>
+
+### See which adapters are available
+
 The core NANSEN toolbox supports a set of builtin file adapters. We can check out the list of available file adapters:
 ```matlab
 nansen.dataio.listFileAdapters()
 ```
 \>>
-> [!WARNING]
-> This needs to be updated, should only show core adapters
-
 
 ```text
             FileAdapterName                                        FunctionName                                         SupportedFileTypes                     DataType             IsDynamic
@@ -82,12 +99,6 @@ nansen.dataio.listFileAdapters()
 
     "ExcelFile"                        "nansen.module.general.core.fileadapter.ExcelFile"                       ".xls"                                 "table"                        true   
     "MatFile"                          "nansen.module.general.core.fileadapter.MatFile"                         ".mat"                                 "struct"                       true   
-    "AxonaEEG"                         "lensjo2025.fileadapter.AxonaEEG"                                        ".eeg, .egf"                           "struct"                       false  
-    "BehaviorTable"                    "lensjo2025.fileadapter.BehaviorTable"                                   ".txt"                                 "timetable"                    false  
-    "Suite2pFovCorrelationImage"       "lensjo2025.fileadapter.Suite2pFovCorrelationImage"                      ".npy"                                 "ImageStack"                   false  
-    "Suite2pFovMeanProjectionImage"    "lensjo2025.fileadapter.Suite2pFovMeanProjectionImage"                   ".npy"                                 "nansen.stack.ImageStack"      false  
-    "Suite2pOps"                       "lensjo2025.fileadapter.Suite2pOps"                                      ".npy"                                 "struct"                       false  
-    "Suite2pSignals"                   "lensjo2025.fileadapter.Suite2pSignals"                                  ".npy"                                 "timetable"                    false  
     "ChiatahDemoFile"                  "nansen.module.ophys.twophoton.fileadapter.ChiatahDemoFile"              "h5"                                   "ImageStack"                   false  
     "ImageStack"                       "nansen.module.general.core.fileadapter.ImageStack"                      "ini, raw, tif, tiff, avi, h5, tsm"    "ImageStack"                   false  
     "Numpy2Mat"                        "nansen.module.general.core.fileadapter.Numpy2Mat"                       "npy"                                  "struct"                       false  
@@ -96,12 +107,14 @@ nansen.dataio.listFileAdapters()
     "ScanImageMultiRoi2PSeries"        "nansen.module.ophys.twophoton.fileadapter.ScanImageMultiRoi2PSeries"    "tif, tiff"                            "ImageStack"                   false  
     "SciScanXYTSeries"                 "nansen.module.ophys.twophoton.fileadapter.SciScanXYTSeries"             "raw"                                  "ImageStack"                   false  
 ```
+> [!NOTE]
+> The list shows adapters currently registered in your environment (core + any installed modules). It may look different from this tutorial. That’s expected.
 
-So what do we do if we have a file type that is not supported or if we want to read our data in a custom way? We create a new file adapter!
+Now that you’ve seen how the built‑in adapters work, you may run into a format that isn’t supported—or simply want more control over how your data is read. When that happens, the next step is to create a custom FileAdapter.
 
 ## Creating your first file adapter
 
-Let's revisit the `patients.mat` demo file, and create a file adapter that reads it as a nicely formatted table instead of a structure array.
+Let's revisit the `patients.mat` demo file, and create a file adapter that reads the data into a nicely formatted table instead of a structure.
 ```matlab
 nansen.createFileAdapter(...
     'Name', 'PatientsTable', ...
@@ -110,13 +123,13 @@ nansen.createFileAdapter(...
     'FileExpression', 'patients');
 ```
 > [!TIP]
-> It is also possible to create a FileAdapter interactively using `nansen.interactive.createFileAdapter`
+> It is also possible to create a FileAdapter interactively using `nansen.interactive.createFileAdapter()`
 
 After registration, MATLAB automatically creates this folder:
 ```
 +PatientsTable/
 ├── fileadapter.json  % File adapter metadata
-└── read.m            % Opened automatically in editor
+└── read.m            % Read function; opened automatically in editor
 ```
 
 Fill in the `read.m` function:
@@ -130,17 +143,13 @@ function data = read(filename)
     S = load(filename);
     T = struct2table(S); % Convert to table
 
-    % Convert text values to strings
-    stringVars = ["LastName", "Location"];
-    for varName = stringVars
-        T.(varName) = string(T.(varName));
-    end
+    % Convert text values to string
+    T.LastName = string(T.LastName);
+    T.Location = string(T.Location);
 
-    % Convert other text values to categoricals
-    categoricalVars = ["Gender", "SelfAssessedHealthStatus"];
-    for varName = categoricalVars
-        T.(varName) = categorical(T.(varName));
-    end
+    % Convert discrete text values to categorical
+    T.Gender = categorical(T.Gender);
+    T.SelfAssessedHealthStatus = categorical(T.SelfAssessedHealthStatus);
 
     data = T; % Assign T to the data output
 end
@@ -153,7 +162,11 @@ data = nansen.load('patients.mat', 'FileAdapter', 'PatientsTable');
 % Display the data
 data
 ```
-\>>
+
+<details>
+
+<summary>You should see the same table as before but with better use of data types.</summary>
+
 ```
 data =
 
@@ -177,6 +190,8 @@ data =
     Male      "Hayes"        48      177      false       114          86          66      "County General Hospital"             Fair             
 ```
 
+</details>
+
 > [!NOTE]
 > Specifying the name-value pair `'FileAdapter', 'PatientsTable'` is optional here, but is shown for demonstration. The file adapter registry should match the new file adapter based on the combination of the filename and the filetype, but sometimes multiple file adapters could exist for a given file type.
 
@@ -198,12 +213,12 @@ This will change the current working directory in MATLAB into the folder where t
 ```matlab
     if endsWith(filename, '.mat')
         S = load(filename);
-        T = struct2table(S); % Convert to 
+        T = struct2table(S); % Convert to table
     elseif endsWith(filename, '.xls')
         T = readtable(filename);
     end
 ```
-Now we have a file adapter that can read both .mat and .xls files and present the data in the same way. Try it out
+Now we have a file adapter that can read both .mat and .xls files and present the data in the same way. Try it out:
 ```matlab
 data = nansen.load('patients.xls', 'FileAdapter', 'PatientsTable');
 
@@ -211,7 +226,7 @@ data = nansen.load('patients.xls', 'FileAdapter', 'PatientsTable');
 data
 ```
 
-## Creating file adapter for a custom file format
+## Creating file adapter for a custom file format (Advanced)
 
 ### Example file format
 
@@ -243,13 +258,10 @@ nansen.interactive.createFileAdapter();
 This opens a dialog where you fill in:
 - **Name**: MyFormat
 - **File Extensions**: myformat
-- **Data Type**: TimeSeriesData (MATLAB class of returned data)
+- **Data Type**: struct (MATLAB class of returned data)
 - **Description**: JSON format with metadata and numeric data
 
 ### Step 2: Implement the read function
-
-> [!WARNING]
-> Currently a file adapter is only implemented via classes. function + json implementation is under development
 
 After registration, MATLAB automatically creates this structure:
 ```
@@ -329,9 +341,18 @@ end
 
 ## Saving data
 ```matlab
-% Save data in any supported format
+% Save data as mat file format
 nansen.save('output.mat', data);
 
-% Save in a different format
-nansen.save('output.json', data);
+% Save data in a our custom format
+nansen.save('output.myformat', data);
 ```
+
+## Next steps (Coming soon)
+
+- Explanation: How the adapter registry resolves files and precedence rules.
+- How-to guides:
+  - Package and share an adapter
+  - Add write support and round-trip tests
+  - Handle large files and streaming reads
+- Reference: Minimal `fileadapter.json` schema and adapter API.
