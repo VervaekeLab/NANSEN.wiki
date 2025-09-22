@@ -88,7 +88,7 @@ Currently three methods for running autosegmenation are included in NANSEN:
 - Suite2p (MATLAB version)
 - Quicky (A quick and custom nansen builtin that worked well for thy-1 data from our lab)
 
-In our experience, EXTRACT is a very powerful method for accurately detecting rois. To run autosegmentation, select **`Process`** &#8594; **`Autosegmentation`** &#8594; **`Extract (Autosegmentation)`** from the menu. As before, progress is displayed in MATLAB's command window. The process should take a few minutes, and when finished you can visualise the results in the [Roimanager app](https://github.com/VervaekeLab/NANSEN/wiki/App-%E2%80%90-Roimanager) by selecting **`Process`** &#8594; **`Curation`** &#8594; **`Open Roi Manager`** from the menu.
+In our experience, EXTRACT is a very powerful method for accurately detecting rois. To run autosegmentation, select **`Process`** &#8594; **`Autosegmentation`** &#8594; **`Extract (Autosegmentation)`** from the menu. As before, progress is displayed in MATLAB's command window. The process should take a few minutes, and when finished you can visualise the results in the [Roimanager app](https://github.com/VervaekeLab/NANSEN/wiki/App-%E2%80%90-Roimanager) by selecting **`Process`** &#8594; **`Roi Curation`** &#8594; **`Open Roi Manager`** from the menu.
 
 <img width="1289" alt="6-roimanager" src="https://github.com/user-attachments/assets/a009f947-bbe8-410b-ae87-33404da7a547">
 In the roimanager it is possible to interactively add, remove and edit rois as well as look at the roi signals while also scrolling through the video. To learn more about the features of the roimanager, see the Roimanager wiki page.
@@ -105,7 +105,7 @@ To illustrate how NANSEN quickly lets you try out and compare multiple different
 ### Classify / curate rois
 [(Back to contents)](#two-photon-data-processing-with-nansen) 
 
-To classify rois, open the RoiClassifier app by selecting  **`Process`** &#8594; **`Curation`** &#8594; **`Open Roi Classifier`**  from the menu. The RoiClassifier displays an image of all the identified RoIs in a grid and provides options for sorting according to different criteria as well as multi selecting and setting a classification state.
+To classify rois, open the RoiClassifier app by selecting  **`Process`** &#8594; **`Roi Curation`** &#8594; **`Open Roi Classifier`**  from the menu. The RoiClassifier displays an image of all the identified RoIs in a grid and provides options for sorting according to different criteria as well as multi selecting and setting a classification state.
 
 In the screenshot below, the first row of RoIs all look good, and they are marked as "Accepted". On the bottom row a few of the RoIs appear to include two cells and they are marked as "Rejected". 
 <img width="1285" alt="7-roiclassifier" src="https://github.com/user-attachments/assets/e1fc3a0b-d9ba-4e39-a693-768b606c4ff1">
