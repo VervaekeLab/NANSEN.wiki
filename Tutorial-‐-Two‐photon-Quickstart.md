@@ -60,16 +60,16 @@ From the menu, select **`Process`** &#8594; **`Motion Correction`** &#8594; **`M
 
 This will initialise motion correction on the raw data using [NoRMCorre](https://github.com/flatironinstitute/NoRMCorre) with preset options that runs non-rigid motion correction by splitting the FOV in grid of 4 by 4 patches.
 
-The motion correction will start and the progress will be displayed in MATLAB's command window. The process should take a few minutes, and when it finishes, you can open the newly corrected images by selecting  **`Data`** &#8594; **`Open`** &#8594; **`Two Photon Motion Corrected`** from the menu. We can now place the raw data and the motion corrected data side by side and create an average projection to visualise the result of motion correction. It is of course also possible to scroll through the video to see the result.
+The motion correction will start and the progress will be displayed in MATLAB's command window. The process should take a few (1-2) minutes, and when it finishes, you can open the newly corrected images by selecting  **`Data`** &#8594; **`Open`** &#8594; **`Two Photon Motion Corrected`** from the menu. We can now place the raw data and the motion corrected data side by side and create an average projection (press the `n` key in imviewer) to visualise the result of motion correction. It is of course also possible to scroll through the video to see the result.
 
 <img width="1245" alt="4-compare-motion-correction" src="https://github.com/user-attachments/assets/eb4d8cbd-5f89-46eb-98e4-eee11ae43ab7">
 
 #### Configuring motion-correction
-It is also possible to interactively explore different motion-correction algorithms and parameters. Currently two methods are included in NANSEN: 
+It is also possible to interactively explore different motion-correction algorithms and change their parameters. Currently two methods are included in NANSEN: 
 - FlowRegistration
 - NoRMCorre
 
-Each of these methods are available in the menu under **`Process`** &#8594; **`Motion Correction`**. In order to configure parameters for a method, you can hold down the shift button while browsing the menu. [An ellipsis (...)](https://github.com/VervaekeLab/NANSEN/wiki/Keyboard-Shortcuts#menu-options-session-methods) will appear next to the menu options and when you press one of the options, the raw images will open in the imviewer together with a settings panel where you can change the motion correction parameters:
+Each of these methods are available in the menu under **`Process`** &#8594; **`Motion Correction`**. In order to configure parameters for a method, you can use [options mode](https://github.com/VervaekeLab/NANSEN/wiki/Keyboard-Shortcuts#menu-options-session-methods) when selecting a method. To activate the options mode, first open the menu, and then press and hold down the shift button. An ellipsis (...) will appear next to the menu items and when you press one of the items, the raw images will open in the imviewer together with a settings panel where you can change the motion correction parameters:
 
 <img width="1245" alt="5-motion-correction-settings" src="https://github.com/user-attachments/assets/62592d06-78a9-47df-97bf-8654167445a9">
 
