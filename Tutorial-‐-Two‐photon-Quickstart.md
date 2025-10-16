@@ -115,9 +115,15 @@ Todo: Saving classified rois
 ### Extract roi signals
 [(Back to contents)](#two-photon-data-processing-with-nansen) 
 
-As you might have noticed from the previous steps, it is now possible to have multiple sets of rois. To proceed with signal extraction, we need to select one of those sets. With the session selected, choose **`Process`** &#8594; **`Signal Extraction`** &#8594; **`Select Roi For Signal Extraction`** from the menu.
+As you might have noticed from the previous steps, it is now possible to have multiple sets of rois. Signal extraction is a two-step process:
 
-After doing this, we can next select **`Process`** &#8594; **`Signal Extraction`** &#8594; **`Extract Signals`** (again, with the session selected). As we discussed in the section on motion correction, the shift key can be used to activate the ellipsis mode where an interactive viewer opens and parameters can be changed.
+**Step 1: Select which RoI set to use**
+
+First, we need to select which set of rois to use for signal extraction. With the session selected, choose **`Process`** &#8594; **`Signal Extraction`** &#8594; **`Select Roi For Signal Extraction`** from the menu.
+
+**Step 2: Run signal extraction**
+
+After selecting the RoI set, we can now extract the signals. Select **`Process`** &#8594; **`Signal Extraction`** &#8594; **`Extract Signals`** (again, with the session selected). As we discussed in the section on motion correction, the shift key can be used to activate the ellipsis mode where an interactive viewer opens and parameters can be changed.
 
 ### Compute Delta F over F
 [(Back to contents)](#two-photon-data-processing-with-nansen)
