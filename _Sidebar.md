@@ -37,4 +37,5 @@
 
 ## Troubleshooting and other resources
 * [Frequently asked questions](FAQ)
+* [Known issues (and solutions)](known-issues)
 * [External toolbox integrations](External-toolbox-integrations)
