@@ -56,7 +56,7 @@ You can now view the example data in the imviewer app by selecting **`Data`** &#
 ### Configure and run motion correction
 [(Back to contents)](#two-photon-data-processing-with-nansen) 
 
-From the menu, select **`Process`** &#8594; **`Motion Correction`** &#8594; **`Motion Correction (NoRMCorre)`** &#8594; **`Nonrigid (4x4)`**
+Before running any session methods, make sure that the session you want to operate on is selected in the session table (it should be highlighted). From the menu, select **`Process`** &#8594; **`Motion Correction`** &#8594; **`Motion Correction (NoRMCorre)`** &#8594; **`Nonrigid (4x4)`**
 
 This will initialise motion correction on the raw data using [NoRMCorre](https://github.com/flatironinstitute/NoRMCorre) with preset options that runs non-rigid motion correction by splitting the FOV in grid of 4 by 4 patches.
 
@@ -69,7 +69,7 @@ It is also possible to interactively explore different motion-correction algorit
 - FlowRegistration
 - NoRMCorre
 
-Each of these methods are available in the menu under **`Process`** &#8594; **`Motion Correction`**. In order to configure parameters for a method, you can use [options mode](https://github.com/VervaekeLab/NANSEN/wiki/Keyboard-Shortcuts#menu-options-session-methods) when selecting a method. To activate the options mode, first open the menu, and then press and hold down the shift button. An ellipsis (...) will appear next to the menu items and when you press one of the items, the raw images will open in the imviewer together with a settings panel where you can change the motion correction parameters:
+Each of these methods are available in the menu under **`Process`** &#8594; **`Motion Correction`**. In order to configure parameters for a method, you can use [options mode](https://github.com/VervaekeLab/NANSEN/wiki/Keyboard-Shortcuts#menu-options-session-methods) when selecting a method. As always, make sure the session is selected first. To activate the options mode, first open the menu, and then press and hold down the shift button. An ellipsis (...) will appear next to the menu items and when you press one of the items, the raw images will open in the imviewer together with a settings panel where you can change the motion correction parameters:
 
 <img width="1245" alt="5-motion-correction-settings" src="https://github.com/user-attachments/assets/62592d06-78a9-47df-97bf-8654167445a9">
 
@@ -88,14 +88,14 @@ Currently three methods for running autosegmenation are included in NANSEN:
 - Suite2p (MATLAB version)
 - Quicky (A quick and custom nansen builtin that worked well for thy-1 data from our lab)
 
-In our experience, EXTRACT is a very powerful method for accurately detecting rois. To run autosegmentation, select **`Process`** &#8594; **`Autosegmentation`** &#8594; **`Extract (Autosegmentation)`** from the menu. As before, progress is displayed in MATLAB's command window. The process should take a few minutes, and when finished you can visualise the results in the [Roimanager app](https://github.com/VervaekeLab/NANSEN/wiki/App-%E2%80%90-Roimanager) by selecting **`Process`** &#8594; **`Roi Curation`** &#8594; **`Open Roi Manager`** from the menu.
+In our experience, EXTRACT is a very powerful method for accurately detecting rois. With the session selected, choose **`Process`** &#8594; **`Autosegmentation`** &#8594; **`Extract (Autosegmentation)`** from the menu. As before, progress is displayed in MATLAB's command window. The process should take a few minutes, and when finished you can visualise the results in the [Roimanager app](https://github.com/VervaekeLab/NANSEN/wiki/App-%E2%80%90-Roimanager) by selecting **`Process`** &#8594; **`Roi Curation`** &#8594; **`Open Roi Manager`** from the menu.
 
 <img width="1289" alt="6-roimanager" src="https://github.com/user-attachments/assets/a009f947-bbe8-410b-ae87-33404da7a547">
 In the roimanager it is possible to interactively add, remove and edit rois as well as look at the roi signals while also scrolling through the video. To learn more about the features of the roimanager, see the Roimanager wiki page.
 
 As this is a very short video example, the performance of the method might not be ideal (although still impressive).
 
-To illustrate how NANSEN quickly lets you try out and compare multiple different methods, select **`Process`** &#8594; **`Autosegmentation`** &#8594; **`Quicky (autosegmentation)`** &#8594; **`Soma`** from the menu and open the results in Roimanager again.
+To illustrate how NANSEN quickly lets you try out and compare multiple different methods, select **`Process`** &#8594; **`Autosegmentation`** &#8594; **`Quicky (autosegmentation)`** &#8594; **`Soma`** from the menu (with the session selected) and open the results in Roimanager again.
 
 
 ### Manually add, edit and remove rois
@@ -105,7 +105,7 @@ To illustrate how NANSEN quickly lets you try out and compare multiple different
 ### Classify / curate rois
 [(Back to contents)](#two-photon-data-processing-with-nansen) 
 
-To classify rois, open the RoiClassifier app by selecting  **`Process`** &#8594; **`Roi Curation`** &#8594; **`Open Roi Classifier`**  from the menu. The RoiClassifier displays an image of all the identified RoIs in a grid and provides options for sorting according to different criteria as well as multi selecting and setting a classification state.
+To classify rois, open the RoiClassifier app by selecting  **`Process`** &#8594; **`Roi Curation`** &#8594; **`Open Roi Classifier`**  from the menu (remember to select the session first). The RoiClassifier displays an image of all the identified RoIs in a grid and provides options for sorting according to different criteria as well as multi selecting and setting a classification state.
 
 In the screenshot below, the first row of RoIs all look good, and they are marked as "Accepted". On the bottom row a few of the RoIs appear to include two cells and they are marked as "Rejected". 
 <img width="1285" alt="7-roiclassifier" src="https://github.com/user-attachments/assets/e1fc3a0b-d9ba-4e39-a693-768b606c4ff1">
@@ -115,13 +115,13 @@ Todo: Saving classified rois
 ### Extract roi signals
 [(Back to contents)](#two-photon-data-processing-with-nansen) 
 
-As you might have noticed from the previous steps, it is now possible to have multiple sets of rois. To proceed with signal extraction, we need to select one of those sets. To do this, select **`Process`** &#8594; **`Signal Extraction`** &#8594; **`Select Roi For Signal Extraction`** from the menu.
+As you might have noticed from the previous steps, it is now possible to have multiple sets of rois. To proceed with signal extraction, we need to select one of those sets. With the session selected, choose **`Process`** &#8594; **`Signal Extraction`** &#8594; **`Select Roi For Signal Extraction`** from the menu.
 
-After doing this, we can next select **`Process`** &#8594; **`Signal Extraction`** &#8594; **`Extract Signals`**. As we discussed in the section on motion correction, the shift key can be used to activate the ellipsis mode where an interactive viewer opens and parameters can be changed.
+After doing this, we can next select **`Process`** &#8594; **`Signal Extraction`** &#8594; **`Extract Signals`** (again, with the session selected). As we discussed in the section on motion correction, the shift key can be used to activate the ellipsis mode where an interactive viewer opens and parameters can be changed.
 
 ### Compute Delta F over F
 [(Back to contents)](#two-photon-data-processing-with-nansen)
-To compute Delta F over F, select **`Process`** &#8594; **`Signal Extraction`** &#8594; **`Compute Delta F over F`** from the menu. Again, use `h` or `shift` if you want to learn more obout the available options or explore the parameters. In the interactive view, you can select individual rois and change the parameters to see how that will influence the result.
+To compute Delta F over F, select **`Process`** &#8594; **`Signal Extraction`** &#8594; **`Compute Delta F over F`** from the menu (with the session selected). Again, use `h` or `shift` if you want to learn more obout the available options or explore the parameters. In the interactive view, you can select individual rois and change the parameters to see how that will influence the result.
 
 ![9-dff](https://github.com/user-attachments/assets/3f0a93fb-2fec-4c6b-8231-2c5e1ba2e6c7)
 
@@ -130,7 +130,7 @@ After running the DFF calculator, the signals can also be viewed by selecting **
 ### Deconvolve Delta F over F
 [(Back to contents)](#two-photon-data-processing-with-nansen) 
 
-The final standard step in a calcium-imaging pipeline is deconvolution of Delta F over F signals. At the moment, the only option is the deconvolution from CaImAn, but we hope to add more later. Deconvolution is found in the menu:
+The final standard step in a calcium-imaging pipeline is deconvolution of Delta F over F signals. At the moment, the only option is the deconvolution from CaImAn, but we hope to add more later. As before, ensure the session is selected, then choose:
 **`Process`** &#8594; **`Deconvolution`** &#8594; **`Deconvolution Caiman`**
 
 ## Locating Files
