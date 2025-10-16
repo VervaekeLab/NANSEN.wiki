@@ -93,7 +93,8 @@ In our experience, EXTRACT is a very powerful method for accurately detecting ro
 <img width="1289" alt="6-roimanager" src="https://github.com/user-attachments/assets/a009f947-bbe8-410b-ae87-33404da7a547">
 In the roimanager it is possible to interactively add, remove and edit rois as well as look at the roi signals while also scrolling through the video. To learn more about the features of the roimanager, see the Roimanager wiki page.
 
-As this is a very short video example, the performance of the method might not be ideal (although still impressive).
+> [!NOTE]
+> The short duration of this demo video may affect segmentation performance, though results should still be impressive. You can expect better performance with longer videos.
 
 To illustrate how NANSEN quickly lets you try out and compare multiple different methods, select **`Process`** &#8594; **`Autosegmentation`** &#8594; **`Quicky (autosegmentation)`** &#8594; **`Soma`** from the menu (with the session selected) and open the results in Roimanager again.
 
