@@ -60,7 +60,7 @@ Before running any session methods, make sure that the session you want to opera
 
 This will initialise motion correction on the raw data using [NoRMCorre](https://github.com/flatironinstitute/NoRMCorre) with preset options that runs non-rigid motion correction by splitting the FOV in grid of 4 by 4 patches.
 
-The motion correction will start and the progress will be displayed in MATLAB's command window. The process should take a few (1-2) minutes, and when it finishes, you can open the newly corrected images by selecting  **`Data`** &#8594; **`Open`** &#8594; **`Two Photon Motion Corrected`** from the menu. We can now place the raw data and the motion corrected data side by side and create an average projection (press the `n` key in imviewer) to visualise the result of motion correction. It is of course also possible to scroll through the video to see the result.
+The motion correction will start and the progress will be displayed in MATLAB's command window. The process should take a few (1-2) minutes, and when it finishes, you can open the newly corrected images by selecting  **`Data`** &#8594; **`Open`** &#8594; **`Two Photon Motion Corrected`** from the menu. We can now place the raw data and the motion corrected data side by side and create an average projection (press the `n` key when the imviewer is in focus) to visualise the effect of motion correction. It is of course also possible to scroll through the video to see the result.
 
 <img width="1245" alt="4-compare-motion-correction" src="https://github.com/user-attachments/assets/eb4d8cbd-5f89-46eb-98e4-eee11ae43ab7">
 
