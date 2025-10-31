@@ -58,22 +58,22 @@ You can now view the example data in the imviewer app by selecting **`Data`** &#
 
 Before running any session methods, make sure that the session you want to operate on is selected in the session table (it should be highlighted). From the menu, select **`Process`** &#8594; **`Motion Correction`** &#8594; **`Motion Correction (NoRMCorre)`** &#8594; **`Nonrigid (4x4)`**
 
-This will initialise motion correction on the raw data using [NoRMCorre](https://github.com/flatironinstitute/NoRMCorre) with preset options that runs non-rigid motion correction by splitting the FOV in grid of 4 by 4 patches.
+This will initialize motion correction on the raw data using [NoRMCorre](https://github.com/flatironinstitute/NoRMCorre) with preset options that runs non-rigid motion correction by splitting the FOV into a grid of 4 by 4 patches.
 
-The motion correction will start and the progress will be displayed in MATLAB's command window. The process should take a few (1-2) minutes, and when it finishes, you can open the newly corrected images by selecting  **`Data`** &#8594; **`Open`** &#8594; **`Two Photon Motion Corrected`** from the menu. We can now place the raw data and the motion corrected data side by side and create an average projection (press the `n` key when the imviewer is in focus) to visualise the effect of motion correction. It is of course also possible to scroll through the video to see the result.
+The motion correction will start and the progress will be displayed in MATLAB's command window. The process should take approximately (1-2) minutes, and when it finishes, you can open the newly corrected images by selecting  **`Data`** &#8594; **`Open`** &#8594; **`Two Photon Motion Corrected`** from the menu. We can now place the raw data and the motion corrected data side by side and create an average projection (press the `n` key when the imviewer is in focus) to visualize the effect of motion correction. It is of course also possible to scroll through the video to see the result.
 
 <img width="1245" alt="4-compare-motion-correction" src="https://github.com/user-attachments/assets/eb4d8cbd-5f89-46eb-98e4-eee11ae43ab7">
 
 #### Configuring motion-correction
-It is also possible to interactively explore different motion-correction algorithms and change their parameters. Currently two methods are included in NANSEN: 
+It is also possible to interactively explore different motion-correction algorithms and change their parameters. Currently, two methods are included in NANSEN: 
 - FlowRegistration
 - NoRMCorre
 
-Each of these methods are available in the menu under **`Process`** &#8594; **`Motion Correction`**. In order to configure parameters for a method, you can use [options mode](https://github.com/VervaekeLab/NANSEN/wiki/Keyboard-Shortcuts#menu-options-session-methods) when selecting a method. As always, make sure the session is selected first. To activate the options mode, first open the menu, and then press and hold down the shift button. An ellipsis (...) will appear next to the menu items and when you press one of the items, the raw images will open in the imviewer together with a settings panel where you can change the motion correction parameters:
+Each of these methods is available in the menu under **`Process`** &#8594; **`Motion Correction`**. In order to configure parameters for a method, you can use the [options mode](https://github.com/VervaekeLab/NANSEN/wiki/Keyboard-Shortcuts#menu-options-session-methods) when selecting a method. As always, make sure the session is selected first. To activate the options mode, first open the menu, and then press and hold the Shift key. An ellipsis (...) will appear behind the menu items when holding the Shift key and when you click on one of the menu items, the raw images will open in the imviewer together with a settings panel where you can change the motion correction parameters:
 
 <img width="1245" alt="5-motion-correction-settings" src="https://github.com/user-attachments/assets/62592d06-78a9-47df-97bf-8654167445a9">
 
-> **ℹ️ Tip: To get an overview of the method and it's parameters, press down the "h" key on the keyboard and select the method from the menu.**
+> **ℹ️ Tip: To get an overview of a method and it's parameters, press down the "h" key on the keyboard and select the method from the menu. (When holding the h key, (h) should appear behind the menu item label)**
 
 
 To learn more about the parameters, please refer to the documentation of each respective method. Some of the options are however specific to NANSEN, in particular the options found under the **`Preview`** tab allows you to test different parameters on a subset of the image frames. This is especially useful for exploring parameters on large image stacks which might need custom parameters for optimal correction.
@@ -83,10 +83,10 @@ To learn more about the parameters, please refer to the documentation of each re
 [(Back to contents)](#two-photon-data-processing-with-nansen) 
 
 When the data is motion-corrected, we can run autosegmentation to identify RoIs for neuronal cell bodies in the image.
-Currently three methods for running autosegmenation are included in NANSEN: 
+Currently three methods for running autosegmentation are included in NANSEN: 
 - EXTRACT
 - Suite2p (MATLAB version)
-- Quicky (A quick and custom nansen builtin that worked well for thy-1 data from our lab)
+- Quicky — a fast, custom NANSEN-built method optimized for Thy1 data from our lab.
 
 In our experience, EXTRACT is a very powerful method for accurately detecting rois. With the session selected, choose **`Process`** &#8594; **`Autosegmentation`** &#8594; **`Extract (Autosegmentation)`** from the menu. As before, progress is displayed in MATLAB's command window. The process should take a few minutes (~2-4 minutes), and when finished you can visualise the results in the [Roimanager app](https://github.com/VervaekeLab/NANSEN/wiki/App-%E2%80%90-Roimanager). To open the Roimanager, make sure the session is selected and choose **`Process`** &#8594; **`Roi Curation`** &#8594; **`Open Roi Manager`** from the menu. A list dialog will appear where you can select which RoI set to load into the Roimanager.
 
@@ -106,7 +106,7 @@ To illustrate how NANSEN quickly lets you try out and compare multiple different
 ### Classify / curate rois
 [(Back to contents)](#two-photon-data-processing-with-nansen) 
 
-To classify rois, open the RoiClassifier app by selecting  **`Process`** &#8594; **`Roi Curation`** &#8594; **`Open Roi Classifier`**  from the menu (remember to select the session first). The RoiClassifier displays an image of all the identified RoIs in a grid and provides options for sorting according to different criteria as well as multi selecting and setting a classification state.
+To classify rois, open the RoiClassifier app by selecting  **`Process`** &#8594; **`Roi Curation`** &#8594; **`Open Roi Classifier`**  from the menu (remember to select the session first). The RoiClassifier displays an image of all the identified RoIs in a grid and provides options for sorting according to different criteria as well as multi-selecting and setting a classification state.
 
 In the screenshot below, the first row of RoIs all look good, and they are marked as "Accepted". On the bottom row a few of the RoIs appear to include two cells and they are marked as "Rejected". 
 <img width="1285" alt="7-roiclassifier" src="https://github.com/user-attachments/assets/e1fc3a0b-d9ba-4e39-a693-768b606c4ff1">
