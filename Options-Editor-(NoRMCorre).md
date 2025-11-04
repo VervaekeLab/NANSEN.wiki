@@ -10,7 +10,7 @@ For most users, the primary adjustments occur in the **Configuration** panel —
 To improve clarity and usability, certain parameter names have been simplified relative to the original NoRMCorre implementation. Examples include:
 
 
-<img align="right" width="320" src="https://github.com/user-attachments/assets/296797dc-a78b-4cea-a82a-d1a5829c9b61" />
+<img align="right" width="600" src="https://github.com/user-attachments/assets/296797dc-a78b-4cea-a82a-d1a5829c9b61" />
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
