@@ -1,5 +1,3 @@
-# Options Editor (NoRMCorre)
-
 The **NoRMCorre Options** interface includes a comprehensive description of all parameters in the dedicated documentation tab (see reference: [NoRMCorre GitHub](https://github.com/flatironinstitute/NoRMCorre)).  
 This page focuses on explaining the graphical user interface (**GUI**) layout and highlighting the settings most relevant for typical use cases.
 
