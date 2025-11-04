@@ -11,13 +11,16 @@ For most users, the primary adjustments occur in the **Configuration** panel —
 
 To improve clarity and usability, certain parameter names have been simplified relative to the original NoRMCorre implementation. Examples include:
 
+
+<img align="right" width="320" src="https://github.com/user-attachments/assets/296797dc-a78b-4cea-a82a-d1a5829c9b61" />
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
 | Original name(s) | Updated GUI label |
 |------------------|------------------|
 | `overlap_pre`, `overlap_post` | **Patch Overlap** |
 | *(original term)* | *(new GUI label)* |
 | *(original term)* | *(new GUI label)* |
-<img width="542" height="499" alt="Screenshot 2025-11-04 113742" src="https://github.com/user-attachments/assets/c80b6a61-4faf-4683-9bc3-d73beab5cd05" />
-
 | *(original term)* | *(new GUI label)* |
 
 *Add rows as needed*
