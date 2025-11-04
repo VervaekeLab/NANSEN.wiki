@@ -14,7 +14,7 @@
 ### Menu options (session methods):
 There are different modes available for each of the [session methods in the menus](https://github.com/VervaekeLab/NANSEN/wiki/Basic-Concepts). To activate a mode, first open the menu, and then press and hold one of the keys in the list below. When the key is pressed, a symbol should appear next to the name of the method. For example, when pressing and holding the shift button, an ellipsis (...) should appear next to each session method in the menu. The following modes are currently available:
 
-* **shift** : Open the options for that session method
+* **shift** : Open the options for that session method - Example: [NoRMcorre](https://github.com/VervaekeLab/NANSEN/wiki/Options-Editor-(NoRMCorre))
 * **q** : Add the method to the task processor [q]ueue
 * **e** : Open (and [e]dit) the m-file for the session method
 * **h** : Open a help dialog with description/help for the session method
