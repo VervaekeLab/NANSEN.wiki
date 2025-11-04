@@ -70,6 +70,7 @@ It is also possible to interactively explore different motion-correction algorit
 - NoRMCorre
 
 Each of these methods is available in the menu under **`Process`** &#8594; **`Motion Correction`**. In order to configure parameters for a method, you can use the [options mode](https://github.com/VervaekeLab/NANSEN/wiki/Keyboard-Shortcuts#menu-options-session-methods) when selecting a method. As always, make sure the session is selected first. To activate the options mode, first open the menu, and then press and hold the Shift key. An ellipsis (...) will appear behind the menu items when holding the Shift key and when you click on one of the menu items, the raw images will open in the imviewer together with a settings panel where you can change the motion correction parameters:
+> *The screenshot below displays the NoRMCorre Options Mode interface. For a full explanation of these settings, see the [NoRMCorre-Options Editor](https://github.com/VervaekeLab/NANSEN/wiki/Options-Editor-(NoRMCorre))
 
 <img width="1245" alt="5-motion-correction-settings" src="https://github.com/user-attachments/assets/62592d06-78a9-47df-97bf-8654167445a9">
 
