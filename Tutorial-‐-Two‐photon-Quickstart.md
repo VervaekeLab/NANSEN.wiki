@@ -12,7 +12,8 @@ Install NANSEN by going to the Addon-Explorer in MATLAB.
 - Select "NANSEN - Neuro Analysis Software Ensemble"
 - Press the "Add" button
 
-Alternatively, download the MLTBX file from [FileExchange](https://se.mathworks.com/matlabcentral/mlc-downloads/downloads/nansen/6f443523-768e-463b-ad83-274bc37730ec/packages/mltbx) and install manually.
+Alternatively, download the MLTBX file from [FileExchange](https://se.mathworks.com/matlabcentral/mlc-downloads/downloads/f8d24869-bd26-49b9-8fbf-21aa501dc28c/packages/mltbx) and install manually.
+
 
 ## Downloading a demo project
 After NANSEN is installed, run:
