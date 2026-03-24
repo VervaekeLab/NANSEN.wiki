@@ -23,9 +23,7 @@ nansen_tutorial
 Select **`Nansen - Two-photon Quickstart`** in the popup-dialog and wait while the demo project is downloaded and added to NANSEN.
 
 After the project is added, you should see the following window:
-<img width="1257" alt="1-nansen-window" src="https://github.com/user-attachments/assets/dbea5607-8488-421a-8319-251476583299">
-
-
+<img width="1361" alt="1-nansen-window" src="https://github.com/user-attachments/assets/5a28815a-1a8b-4a95-89a4-007bcbd4b7ab" />
 
 > [!TIP]
 > To learn more about the NANSEN session browser, check out the [Basic Concepts](https://github.com/VervaekeLab/NANSEN/wiki/Basic-Concepts) and the [Session Table](https://github.com/VervaekeLab/NANSEN/wiki/Session-Table) pages of this Wiki.
