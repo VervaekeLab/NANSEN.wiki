@@ -41,6 +41,11 @@ This section will describe how to do the following:
 7. [Compute Delta F over F](#compute-delta-f-over-f)
 8. [Deconvolve Delta F over F](#deconvolve-delta-f-over-f)
 
+### General tips before you start
+ - Always make sure the correct session is **selected (highlighted)** in the session table before running any menu action.
+ - When settings panels or pop-up windows are open, close or save them before continuing, as they can block further operations.
+ - To check whether NANSEN is busy, look at the status bar at the bottom of the window (**Status: running task "..."**) or the window title bar, which shows **(busy)** or **(idle)**. If the interface appears unresponsive, try closing any previously opened windows (imviewer, RoiManager, etc.) before retrying.
+
 ### Download raw data
 [(Back to contents)](#two-photon-data-processing-with-nansen)
 
