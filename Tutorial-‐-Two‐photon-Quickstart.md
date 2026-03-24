@@ -26,7 +26,7 @@ After the project is added, you should see the following window:
 <img width="1361" alt="1-nansen-window" src="https://github.com/user-attachments/assets/47cd1ce1-8b41-4d63-abc4-4240737b2e66" />
 
 > [!TIP]
-> To learn more about the NANSEN session browser, check out the [Basic Concepts](https://github.com/VervaekeLab/NANSEN/wiki/Basic-Concepts) and the [Session Table](https://github.com/VervaekeLab/NANSEN/wiki/Session-Table) pages of this Wiki.
+> To learn more about the NANSEN dashboard, check out the [Basic Concepts](https://github.com/VervaekeLab/NANSEN/wiki/Basic-Concepts) and the [Session Table](https://github.com/VervaekeLab/NANSEN/wiki/Session-Table) pages of this Wiki.
 
 ## Two-Photon Data Processing with NANSEN
 [(Back to top)](#tutorial---two-photon-quickstart) 
@@ -35,21 +35,24 @@ This section will describe how to do the following:
 1. [Download raw data](#download-raw-data)
 2. [Configure and run motion correction](#configure-and-run-motion-correction)
 3. [Run auto segmentation](#run-auto-segmentation)
-4. [Manually add, edit and remove rois](#manually-add-edit-and-remove-rois) 
-5. [Classify / curate rois](#classify--curate-rois)
-6. [Extract roi signals](#extract-roi-signals) 
-7. [Compute Delta F over F](#compute-delta-f-over-f) 
-8. [Deconvolve Delta F over F](#deconvolve-delta-f-over-f) 
-
+4. [Manually add, edit and remove RoIs](#manually-add-edit-and-remove-rois)
+5. [Classify / curate RoIs](#classify--curate-rois)
+6. [Extract RoI signals](#extract-roi-signals)
+7. [Compute Delta F over F](#compute-delta-f-over-f)
+8. [Deconvolve Delta F over F](#deconvolve-delta-f-over-f)
 
 ### Download raw data
-[(Back to contents)](#two-photon-data-processing-with-nansen) 
+[(Back to contents)](#two-photon-data-processing-with-nansen)
 
-Select the example session and select **`Data`** &#8594; **`Download Demo Data`** from the menu. This will download a 500MB example file that can be used as a toy example in the steps that follow.
+Select the example session and select **`Data`** &#8594; **`Download Demo Data`** from the menu. This will download a 500MB example file that can be used as a toy example in the steps that follow. A progress bar will appear while downloading, and a task-completed message will appear in MATLAB's command window when it finishes.
+
 ![2-download-data](https://github.com/user-attachments/assets/0eed4a59-d153-4ffb-9889-9efe9e0ba9bd)
 
-You can now view the example data in the imviewer app by selecting **`Data`** &#8594; **`Open`** &#8594; **`Two Photon Raw Images`**. To learn more about the imviewer app, see [this wiki page](https://github.com/VervaekeLab/NANSEN/wiki/App-%E2%80%90-Imviewer)
+You can now view the example data in the imviewer app by selecting **`Data`** &#8594; **`Open in Viewer`** &#8594; **`Two Photon Raw Images`**. To learn more about the imviewer app, see [this wiki page](https://github.com/VervaekeLab/NANSEN/wiki/App-%E2%80%90-Imviewer)
 ![3-view-data](https://github.com/user-attachments/assets/034ae555-13f1-4d40-a014-063936fc7676)
+
+> [!NOTE]
+> The example images in this tutorial use a custom colormap and adjusted brightness/contrast settings. If your display looks darker, you can adjust brightness and contrast in the imviewer using the controls in the display panel (press "c" on the keyboard to activate).
 
 ### Configure and run motion correction
 [(Back to contents)](#two-photon-data-processing-with-nansen) 
