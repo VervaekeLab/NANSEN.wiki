@@ -120,7 +120,7 @@ To illustrate how NANSEN quickly lets you try out and compare multiple different
 ### Classify / curate rois
 [(Back to contents)](#two-photon-data-processing-with-nansen) 
 
-To classify rois, open the RoiClassifier app by selecting  **`Process`** &#8594; **`Roi Curation`** &#8594; **`Open Roi Classifier`**  from the menu (remember to select the session first). The RoiClassifier displays an image of all the identified RoIs in a grid and provides options for sorting according to different criteria as well as multi-selecting and setting a classification state.
+To classify rois, open the [RoiClassifier app](https://github.com/VervaekeLab/NANSEN/wiki/App-%E2%80%90-Roi-Classifier) by selecting  **`Process`** &#8594; **`Roi Curation`** &#8594; **`Open Roi Classifier`**  from the menu (remember to select the session first). The RoiClassifier displays an image of all the identified RoIs in a grid and provides options for sorting according to different criteria as well as multi-selecting and setting a classification state.
 
 In the screenshot below, the first row of RoIs all look good, and they are marked as "Accepted". On the bottom row a few of the RoIs appear to include two cells and they are marked as "Rejected". 
 <img width="1285" alt="7-roiclassifier" src="https://github.com/user-attachments/assets/e1fc3a0b-d9ba-4e39-a693-768b606c4ff1">
