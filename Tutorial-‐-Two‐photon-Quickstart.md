@@ -116,6 +116,10 @@ To illustrate how NANSEN quickly lets you try out and compare multiple different
 ### Manually add, edit and remove rois
 [(Back to contents)](#two-photon-data-processing-with-nansen) 
 
+Use the [RoiManager app](https://github.com/VervaekeLab/NANSEN/wiki/App-%E2%80%90-Roimanager) to manually curate rois after autosegmentation. In RoiManager, you can add missing rois, edit roi boundaries, and remove incorrect rois before proceeding to signal extraction.
+
+For detailed instructions, see the [RoiManager wiki page](https://github.com/VervaekeLab/NANSEN/wiki/App-%E2%80%90-Roimanager).
+
 
 ### Classify / curate rois
 [(Back to contents)](#two-photon-data-processing-with-nansen) 
@@ -125,7 +129,7 @@ To classify rois, open the [RoiClassifier app](https://github.com/VervaekeLab/NA
 In the screenshot below, the first row of RoIs all look good, and they are marked as "Accepted". On the bottom row a few of the RoIs appear to include two cells and they are marked as "Rejected". 
 <img width="1285" alt="7-roiclassifier" src="https://github.com/user-attachments/assets/e1fc3a0b-d9ba-4e39-a693-768b606c4ff1">
 
-Todo: Saving classified rois
+For step-by-step guidance, see the [RoiClassifier wiki page](https://github.com/VervaekeLab/NANSEN/wiki/App-%E2%80%90-Roi-Classifier).
 
 ### Extract roi signals
 [(Back to contents)](#two-photon-data-processing-with-nansen) 
