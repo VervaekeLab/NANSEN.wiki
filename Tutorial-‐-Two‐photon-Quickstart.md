@@ -62,15 +62,21 @@ You can now view the example data in the imviewer app by selecting **`Data`** &#
 ### Configure and run motion correction
 [(Back to contents)](#two-photon-data-processing-with-nansen) 
 
-Before running any session methods, make sure that the session you want to operate on is selected in the session table (it should be highlighted). From the menu, select **`Process`** &#8594; **`Motion Correction`** &#8594; **`Motion Correction (NoRMCorre)`** &#8594; **`Nonrigid (4x4)`**
+To run a standard motion correction workflow, select **`Process`** &#8594; **`Motion Correction`** &#8594; **`Motion Correction (NoRMCorre)`** &#8594; **`Nonrigid (4x4)`** from the menu.
 
 This will initialize motion correction on the raw data using [NoRMCorre](https://github.com/flatironinstitute/NoRMCorre) with preset options that runs non-rigid motion correction by splitting the FOV into a grid of 4 by 4 patches.
 
-The motion correction will start and the progress will be displayed in MATLAB's command window. The process should take approximately 2-5 minutes, and when it finishes, you can open the newly corrected images by selecting  **`Data`** &#8594; **`Open`** &#8594; **`Two Photon Motion Corrected`** from the menu. We can now place the raw data and the motion corrected data side by side and create an average projection (press the `n` key when the imviewer is in focus) to visualize the effect of motion correction (the motion corrected average projection should appear sharper than the original). You can also to scroll through the video to see the result - the motion corrected video should appear more stable.
+The motion correction will start and progress will be displayed in MATLAB's command window. Processing time depends on your system but typically takes 2–5 minutes. When it finishes, you will see the following message in the command window:
+
+```
+Completed method: nansen.module.ophys.twophoton.sessionmethod.process.motionCorrection.normcorre
+```
+
+You can then open the newly corrected images by selecting **`Data`** &#8594; **`Open in Viewer`** &#8594; **`Two Photon Motion Corrected`** from the menu. To evaluate the effect of motion correction, place the raw data and the motion corrected data side by side and create an average projection for each (press the `n` key when the imviewer is in focus). The motion corrected average projection should appear sharper than the original. You can also scroll through the video to see the result — the motion corrected video should appear more stable.
 
 <img width="1245" alt="4-compare-motion-correction" src="https://github.com/user-attachments/assets/eb4d8cbd-5f89-46eb-98e4-eee11ae43ab7">
 
-#### Configuring motion-correction
+#### Configuring motion correction
 It is also possible to interactively explore different motion-correction algorithms and change their parameters. Currently, two methods are included in NANSEN: 
 - FlowRegistration
 - NoRMCorre
