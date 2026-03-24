@@ -62,7 +62,7 @@ You can now view the example data in the imviewer app by selecting **`Data`** &#
 ### Configure and run motion correction
 [(Back to contents)](#two-photon-data-processing-with-nansen) 
 
-To run a standard motion correction workflow, select **`Process`** &#8594; **`Motion Correction`** &#8594; **`Motion Correction (NoRMCorre)`** &#8594; **`Nonrigid (4x4)`** from the menu.
+To run a standard motion-correction workflow, select **`Process`** &#8594; **`Motion Correction`** &#8594; **`Motion Correction (NoRMCorre)`** &#8594; **`Nonrigid (4x4)`** from the menu.
 
 This will initialize motion correction on the raw data using [NoRMCorre](https://github.com/flatironinstitute/NoRMCorre) with preset options that runs non-rigid motion correction by splitting the FOV into a grid of 4 by 4 patches.
 
@@ -81,16 +81,16 @@ It is also possible to interactively explore different motion-correction algorit
 - FlowRegistration
 - NoRMCorre
 
-Each of these methods is available in the menu under **`Process`** &#8594; **`Motion Correction`**. In order to configure parameters for a method, you can use the [options mode](https://github.com/VervaekeLab/NANSEN/wiki/Keyboard-Shortcuts#menu-options-session-methods) when selecting a method. As always, make sure the session is selected first. To activate the options mode, first open the menu, and then press and hold the Shift key. An ellipsis (...) should appear behind the menu items when holding the Shift key. While still pressing the shift button click on one of the menu items, and the raw images will open in the imviewer together with a settings panel where you can change the motion correction parameters:
-> *The screenshot below displays the NoRMCorre Options Mode interface. For a full explanation of these settings, see the [NoRMCorre-Options Editor](https://github.com/VervaekeLab/NANSEN/wiki/Options-Editor-(NoRMCorre))
+Each of these methods is available in the menu under **`Process`** &#8594; **`Motion Correction`**. To configure parameters, use the [options mode](https://github.com/VervaekeLab/NANSEN/wiki/Keyboard-Shortcuts#menu-options-session-methods) when selecting a method. To activate the options mode, open the menu and hold the Shift key — an ellipsis (...) should appear next to the menu items. While still holding Shift, click on the desired method (e.g., **`FlowRegistration`** or **`NoRMCorre`** &#8594; **`Nonrigid (4x4)`**). The raw images will open in the imviewer together with a settings panel where you can change the motion-correction parameters.
+
+*The screenshot below shows the NoRMCorre Options Mode interface. For a full explanation of these settings, see the [NoRMCorre Options Editor](https://github.com/VervaekeLab/NANSEN/wiki/Options-Editor-(NoRMCorre)).*
 
 <img width="1245" alt="5-motion-correction-settings" src="https://github.com/user-attachments/assets/62592d06-78a9-47df-97bf-8654167445a9">
 
-> **ℹ️ Tip: To get an overview of a method and it's parameters, press down the "h" key on the keyboard and select the method from the menu. (When holding the h key, (h) should appear behind the menu item label)**
-
+> [!TIP]
+> To get an overview of a method and its parameters, hold the `h` key and select the method from the menu. When holding `h`, **(h)** should appear next to the menu item label.
 
 To learn more about the parameters, please refer to the documentation of each respective method. Some of the options are however specific to NANSEN, in particular the options found under the **`Preview`** tab allows you to test different parameters on a subset of the image frames. This is especially useful for exploring parameters on large image stacks which might need custom parameters for optimal correction.
-
 
 ### Run auto segmentation
 [(Back to contents)](#two-photon-data-processing-with-nansen) 
