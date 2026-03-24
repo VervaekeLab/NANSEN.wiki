@@ -101,15 +101,16 @@ Currently three methods for running autosegmentation are included in NANSEN:
 - Suite2p (MATLAB version)
 - Quicky — a fast, custom NANSEN-built method optimized for Thy1 data from our lab.
 
-In our experience, EXTRACT is a very powerful method for accurately detecting rois. With the session selected, choose **`Process`** &#8594; **`Autosegmentation`** &#8594; **`Extract (Autosegmentation)`** from the menu. As before, progress is displayed in MATLAB's command window. The process should take a few minutes (~2-4 minutes), and when finished you can visualize the results in the [Roimanager app](https://github.com/VervaekeLab/NANSEN/wiki/App-%E2%80%90-Roimanager). To open the Roimanager, make sure the session is selected and choose **`Process`** &#8594; **`Roi Curation`** &#8594; **`Open Roi Manager`** from the menu. A list dialog will appear where you can select which RoI set to load into the Roimanager.
+In our experience, EXTRACT is a very powerful method for accurately detecting RoIs. Choose **`Process`** &#8594; **`Autosegmentation`** &#8594; **`Extract (Autosegmentation)`** from the menu. As before, progress is displayed in MATLAB's command window. The process should take a few minutes (~2–5 minutes), and when finished you can visualize the results in the [RoiManager app](https://github.com/VervaekeLab/NANSEN/wiki/App-%E2%80%90-Roimanager). To open the RoiManager, choose **`Process`** &#8594; **`Roi Curation`** &#8594; **`Open Roi Manager`** from the menu. A dialog called **Select Roi Set** will appear — select the EXTRACT RoI set to load it into the RoiManager.
 
 <img width="1289" alt="6-roimanager" src="https://github.com/user-attachments/assets/a009f947-bbe8-410b-ae87-33404da7a547">
-In the roimanager it is possible to interactively add, remove and edit rois as well as look at the roi signals while also scrolling through the video. To learn more about the features of the roimanager, see the Roimanager wiki page.
+
+In the RoiManager it is possible to interactively add, remove and edit RoIs as well as view RoI signals while scrolling through the video. To learn more about the features of the RoiManager, see the RoiManager wiki page.
 
 > [!NOTE]
 > The short duration of this demo video may affect segmentation performance, though results should still be impressive. You can expect better performance with longer videos.
 
-To illustrate how NANSEN quickly lets you try out and compare multiple different methods, select **`Process`** &#8594; **`Autosegmentation`** &#8594; **`Quicky (autosegmentation)`** &#8594; **`Soma`** from the menu (with the session selected) and open the results in Roimanager again.
+To illustrate how NANSEN quickly lets you try out and compare multiple different methods, select **`Process`** &#8594; **`Autosegmentation`** &#8594; **`Quicky (autosegmentation)`** &#8594; **`Soma`** from the menu and open the results in the RoiManager again. When the **Select Roi Set** dialog appears this time, two options will be listed — select the **Quicky** RoI set to view those results.
 
 
 ### Manually add, edit and remove rois
