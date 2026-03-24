@@ -23,7 +23,7 @@ nansen_tutorial
 Select **`Nansen - Two-photon Quickstart`** in the popup-dialog and wait while the demo project is downloaded and added to NANSEN.
 
 After the project is added, you should see the following window:
-<img width="1361" alt="1-nansen-window" src="https://github.com/user-attachments/assets/47cd1ce1-8b41-4d63-abc4-4240737b2e66" />
+<img width="1361" alt="1-nansen-window" src="images/two_photon_tutorial/1-nansen-window.png" />
 
 > [!TIP]
 > To learn more about the NANSEN dashboard, check out the [Basic Concepts](https://github.com/VervaekeLab/NANSEN/wiki/Basic-Concepts) and the [Session Table](https://github.com/VervaekeLab/NANSEN/wiki/Session-Table) pages of this Wiki.
@@ -51,13 +51,13 @@ This section will describe how to do the following:
 
 Select the example session and select **`Data`** &#8594; **`Download Demo Data`** from the menu. This will download a 500MB example file that can be used as a toy example in the steps that follow. A progress bar will appear while downloading, and a task-completed message will appear in MATLAB's command window when it finishes.
 
-![2-download-data](https://github.com/user-attachments/assets/0eed4a59-d153-4ffb-9889-9efe9e0ba9bd)
+![2-download-data](images/two_photon_tutorial/2-download-data.png)
 
 You can now view the example data in the imviewer app by selecting **`Data`** &#8594; **`Open in Viewer`** &#8594; **`Two Photon Raw Images`**. To learn more about the imviewer app, see [this wiki page](https://github.com/VervaekeLab/NANSEN/wiki/App-%E2%80%90-Imviewer)
 ![3-view-data](https://github.com/user-attachments/assets/034ae555-13f1-4d40-a014-063936fc7676)
 
 > [!NOTE]
-> The example images in this tutorial use a custom colormap and adjusted brightness/contrast settings. If your display looks darker, you can adjust brightness and contrast in the imviewer using the controls in the display panel (press "c" on the keyboard to activate).
+> The example images in this tutorial use a custom colormap and adjusted brightness/contrast settings. Right click in the image to open the context menu for changing color maps and use the keyboard shortcut "c" to open sliders for adjusting contrast and brightness.
 
 ### Configure and run motion correction
 [(Back to contents)](#two-photon-data-processing-with-nansen) 
@@ -69,10 +69,10 @@ This will initialize motion correction on the raw data using [NoRMCorre](https:/
 The motion correction will start and progress will be displayed in MATLAB's command window. Processing time depends on your system but typically takes 2–5 minutes. When it finishes, you will see the following message in the command window:
 
 ```
-Completed method: nansen.module.ophys.twophoton.sessionmethod.process.motionCorrection.normcorre
+Task completed: normcorre
 ```
 
-You can then open the newly corrected images by selecting **`Data`** &#8594; **`Open in Viewer`** &#8594; **`Two Photon Motion Corrected`** from the menu. To evaluate the effect of motion correction, place the raw data and the motion corrected data side by side and create an average projection for each (press the `n` key when the imviewer is in focus). The motion corrected average projection should appear sharper than the original. You can also scroll through the video to see the result — the motion corrected video should appear more stable.
+You can then open the newly corrected images by selecting **`Data`** &#8594; **`Open in Viewer`** &#8594; **`Two Photon Motion Corrected`** from the menu. To evaluate the effect of motion correction, place the raw data and the motion-corrected data side by side and create an average projection for each (press the `n` key when the imviewer is in focus). The motion-corrected average projection should appear sharper than the original. You can also scroll through the video to see the result — the motion-corrected video should appear more stable.
 
 <img width="1245" alt="4-compare-motion-correction" src="https://github.com/user-attachments/assets/eb4d8cbd-5f89-46eb-98e4-eee11ae43ab7">
 
@@ -95,7 +95,7 @@ To learn more about the parameters, please refer to the documentation of each re
 ### Run auto segmentation
 [(Back to contents)](#two-photon-data-processing-with-nansen) 
 
-When the data is motion-corrected, we can run autosegmentation to identify RoIs for neuronal cell bodies in the image.
+When the data is motion corrected, we can run autosegmentation to identify RoIs for neuronal cell bodies in the image.
 Currently three methods for running autosegmentation are included in NANSEN: 
 - EXTRACT
 - Suite2p (MATLAB version)
@@ -146,7 +146,7 @@ To compute Delta F over F, select **`Process`** &#8594; **`Signal Extraction`** 
 
 ![9-dff](https://github.com/user-attachments/assets/3f0a93fb-2fec-4c6b-8231-2c5e1ba2e6c7)
 
-After running the DFF calculator, the signals can also be viewed by selecting **`Data`** &#8594; **`View`** &#8594; **`View Dff`** from the menu.
+After running the DFF calculator, the signals can also be viewed by selecting **`Data`** &#8594; **`Open in Viewer`** &#8594; **`View Dff`** from the menu.
 
 ### Deconvolve Delta F over F
 [(Back to contents)](#two-photon-data-processing-with-nansen) 
