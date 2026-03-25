@@ -23,7 +23,6 @@ nansen_tutorial
 Select **`Nansen - Two-photon Quickstart`** in the popup-dialog and wait while the demo project is downloaded and added to NANSEN.
 
 After the project is added, you should see the following window:
-<img width="1245" alt="1-nansen-window" src="images/two_photon_tutorial/1-nansen-window.png" />
 
 ![1-nansen-window](images/two_photon_tutorial/1-nansen-window.png)
 
