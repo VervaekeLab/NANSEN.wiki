@@ -80,7 +80,7 @@ The Image Toolbar (top-left) also provides dedicated **Zoom In**, **Zoom Out** a
 When zoomed in, a small zoom outline appears in the corner of the image showing your current viewport relative to the full image.
 
 <!-- screenshot: imviewer-zoomed -->
-<div align="center"><img src="images/imviewer/2-imviewer-zoom.png" alt="2-imviewer-zoomed" style="max-width: 500px;"></div>
+<div align="center"><img src="images/imviewer/2-imviewer-zoom.png" alt="2-imviewer-zoomed" width="500px" style="max-width: 500px;"></div>
 
 ## Brightness and Contrast
 
@@ -137,7 +137,7 @@ When viewing multi-channel image stacks, the Imviewer displays channels as colou
 Each channel has its own brightness slider and default colour assignment. Right-click a channel indicator in the playback bar to change its display colour.
 
 <!-- screenshot: imviewer-multichannel -->
-<div align="center"><img src="images/imviewer/3-imviewer-dual-channel.png" alt="3-imviewer-dual-channel" style="max-width: 500px;"></div>
+<div align="center"><img src="images/imviewer/3-imviewer-dual-channel.png" alt="3-imviewer-dual-channel"  width="500px" style="max-width: 500px;"></div>
 
 ## Context Menu
 
@@ -193,7 +193,7 @@ The Imviewer has a plugin architecture that extends its functionality. Access pl
 <!-- screenshot: imviewer-with-rois -->
 
 *Imviewer with the ROI Manager plugin active, showing ROI outlines overlaid on an average projection image.*
-<div align="center"><img src="images/imviewer/4-imviewer-roimanager.png" alt="4-imviewer-roimanager" style="max-width: 500px;"></div>
+<div align="center"><img src="images/imviewer/4-imviewer-roimanager.png" alt="4-imviewer-roimanager" width="500px" style="max-width: 500px;"></div>
 
 ## Linking Viewers
 
