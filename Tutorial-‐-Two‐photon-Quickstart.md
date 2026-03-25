@@ -88,9 +88,7 @@ Each of these methods is available in the menu under **`Process`** &#8594; **`Mo
 
 *The screenshot below shows the NoRMCorre Options Mode interface. For a full explanation of these settings, see the [NoRMCorre Options Editor](https://github.com/VervaekeLab/NANSEN/wiki/Options-Editor-(NoRMCorre)).*
 
-<img width="1245" alt="5-motion-correction-settings" src="https://github.com/user-attachments/assets/62592d06-78a9-47df-97bf-8654167445a9">
-
-![5-motion-correction-options](images/two_photon_tutorial/5-motion-correction-options)
+![5-motion-correction-options](images/two_photon_tutorial/5-motion-correction-options.png)
 
 > [!TIP]
 > To get an overview of a method and its parameters, hold the `h` key and select the method from the menu. When holding `h`, **(h)** should appear next to the menu item label.
