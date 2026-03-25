@@ -23,7 +23,9 @@ nansen_tutorial
 Select **`Nansen - Two-photon Quickstart`** in the popup-dialog and wait while the demo project is downloaded and added to NANSEN.
 
 After the project is added, you should see the following window:
-<img width="1361" alt="1-nansen-window" src="images/two_photon_tutorial/1-nansen-window.png" />
+<img width="1245" alt="1-nansen-window" src="images/two_photon_tutorial/1-nansen-window.png" />
+
+![1-nansen-window](images/two_photon_tutorial/1-nansen-window.png)
 
 > [!TIP]
 > To learn more about the NANSEN dashboard, check out the [Basic Concepts](https://github.com/VervaekeLab/NANSEN/wiki/Basic-Concepts) and the [Session Table](https://github.com/VervaekeLab/NANSEN/wiki/Session-Table) pages of this Wiki.
@@ -54,7 +56,8 @@ Select the example session and select **`Data`** &#8594; **`Download Demo Data`*
 ![2-download-data](images/two_photon_tutorial/2-download-data.png)
 
 You can now view the example data in the imviewer app by selecting **`Data`** &#8594; **`Open in Viewer`** &#8594; **`Two Photon Raw Images`**. To learn more about the imviewer app, see [this wiki page](https://github.com/VervaekeLab/NANSEN/wiki/App-%E2%80%90-Imviewer)
-![3-view-data](https://github.com/user-attachments/assets/034ae555-13f1-4d40-a014-063936fc7676)
+
+![3-view-data](images/two_photon_tutorial/3-view-data.png)
 
 > [!NOTE]
 > The example images in this tutorial use a custom colormap and adjusted brightness/contrast settings. Right click in the image to open the context menu for changing color maps and use the keyboard shortcut "c" to open sliders for adjusting contrast and brightness.
@@ -74,7 +77,8 @@ Task completed: normcorre
 
 You can then open the newly corrected images by selecting **`Data`** &#8594; **`Open in Viewer`** &#8594; **`Two Photon Motion Corrected`** from the menu. To evaluate the effect of motion correction, place the raw data and the motion-corrected data side by side and create an average projection for each (press the `n` key when the imviewer is in focus). The motion-corrected average projection should appear sharper than the original. You can also scroll through the video to see the result — the motion-corrected video should appear more stable.
 
-<img width="1245" alt="4-compare-motion-correction" src="https://github.com/user-attachments/assets/eb4d8cbd-5f89-46eb-98e4-eee11ae43ab7">
+![4-compare-motion-corrected](images/two_photon_tutorial/4-compare-motion-corrected.png)
+
 
 #### Configuring motion correction
 It is also possible to interactively explore different motion-correction algorithms and change their parameters. Currently, two methods are included in NANSEN: 
@@ -86,6 +90,8 @@ Each of these methods is available in the menu under **`Process`** &#8594; **`Mo
 *The screenshot below shows the NoRMCorre Options Mode interface. For a full explanation of these settings, see the [NoRMCorre Options Editor](https://github.com/VervaekeLab/NANSEN/wiki/Options-Editor-(NoRMCorre)).*
 
 <img width="1245" alt="5-motion-correction-settings" src="https://github.com/user-attachments/assets/62592d06-78a9-47df-97bf-8654167445a9">
+
+![5-motion-correction-options](images/two_photon_tutorial/5-motion-correction-options)
 
 > [!TIP]
 > To get an overview of a method and its parameters, hold the `h` key and select the method from the menu. When holding `h`, **(h)** should appear next to the menu item label.
