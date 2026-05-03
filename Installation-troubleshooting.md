@@ -2,11 +2,6 @@
 
 ## Flow Registration
 
-| Symptom | Reason | Next step |
-| --- | --- | --- |
-| `Expected repository to contain a LICENSE file.` | The repository layout does not match NANSEN's automatic installer expectations. | Install Flow Registration manually from https://github.com/FlowRegSuite/flow_registration |
-| `Error using mex` with `Undefined symbols for architecture arm64` | MATLAB could not compile Flow Registration's native MEX components. | See https://github.com/FlowRegSuite/flow_registration/issues/31 |
-
 ### ⚠️ Missing LICENSE file
 
 ```text
