@@ -38,4 +38,5 @@
 ## Troubleshooting and other resources
 * [Frequently asked questions](FAQ)
 * [Known issues (and solutions)](known-issues)
+* [Add-On installation troubleshooting](Installation-troubleshooting) 
 * [External toolbox integrations](External-toolbox-integrations)
