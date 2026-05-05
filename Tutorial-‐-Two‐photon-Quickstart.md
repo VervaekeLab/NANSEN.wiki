@@ -74,6 +74,9 @@ The motion correction will start and progress will be displayed in MATLAB's comm
 Task completed: normcorre
 ```
 
+> [!TIP]
+> On some systems this process will start a parallel environment and appear to do nothing for a long time. If you experience this, in MATLAB, go to **`HOME`** &#8594; **`Parallel`** &#8594; **`Select Parallel Environment`** and choose the **Threads** option.
+
 You can then open the newly corrected images by selecting **`Data`** &#8594; **`Open in Viewer`** &#8594; **`Two Photon Motion Corrected`** from the menu. To evaluate the effect of motion correction, place the raw data and the motion-corrected data side by side and create an average projection for each (press the `n` key when the imviewer is in focus). The motion-corrected average projection should appear sharper than the original. You can also scroll through the video to see the result — the motion-corrected video should appear more stable.
 
 ![4-compare-motion-corrected](images/two_photon_tutorial/4-compare-motion-corrected.png)
