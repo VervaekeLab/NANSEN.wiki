@@ -87,14 +87,14 @@ It is also possible to interactively explore different motion-correction algorit
 - FlowRegistration
 - NoRMCorre
 
-Each of these methods is available in the menu under **`Process`** &#8594; **`Motion Correction`**. To configure parameters, use the [options mode](https://github.com/VervaekeLab/NANSEN/wiki/Keyboard-Shortcuts#menu-options-session-methods) when selecting a method. To activate the options mode, open the menu and hold the Shift key — an ellipsis (...) should appear next to the menu items. While still holding Shift, click on the desired method (e.g., **`FlowRegistration`** or **`NoRMCorre`** &#8594; **`Nonrigid (4x4)`**). The raw images will open in the imviewer together with a settings panel where you can change the motion-correction parameters.
+Each of these methods is available in the menu under **`Process`** &#8594; **`Motion Correction`**. To configure parameters, use the [options mode](https://github.com/VervaekeLab/NANSEN/wiki/Keyboard-Shortcuts#menu-options-session-methods) when selecting a method. To activate options mode, select **`Mode`** &#8594; **`Preview (Shift)`** or press Shift once before opening the motion-correction menu. An ellipsis (...) should appear next to the menu items. Then click the desired method (e.g., **`FlowRegistration`** or **`NoRMCorre`** &#8594; **`Nonrigid (4x4)`**). On MATLAB R2025a or later, pressing Shift after the menu is already open will not activate the mode. The raw images will open in the imviewer together with a settings panel where you can change the motion-correction parameters.
 
 *The screenshot below shows the NoRMCorre Options Mode interface. For a full explanation of these settings, see the [NoRMCorre Options Editor](https://github.com/VervaekeLab/NANSEN/wiki/Options-Editor-(NoRMCorre)).*
 
 ![5-motion-correction-options](images/two_photon_tutorial/5-motion-correction-options.png)
 
 > [!TIP]
-> To get an overview of a method and its parameters, hold the `h` key and select the method from the menu. When holding `h`, **(h)** should appear next to the menu item label.
+> To get an overview of a method and its parameters, select **`Mode`** &#8594; **`Help (h)`** or press `h` once before opening the method menu. When Help mode is active, **(h)** should appear next to the menu item label.
 
 To learn more about the parameters, please refer to the documentation of each respective method. Some of the options are however specific to NANSEN, in particular the options found under the **`Preview`** tab allows you to test different parameters on a subset of the image frames. This is especially useful for exploring parameters on large image stacks which might need custom parameters for optimal correction.
 
@@ -148,11 +148,11 @@ First, we need to select which set of rois to use for signal extraction. With th
 
 **Step 2: Run signal extraction**
 
-After selecting the RoI set, we can now extract the signals. Select **`Process`** &#8594; **`Signal Extraction`** &#8594; **`Extract Signals`** (again, with the session selected). As we discussed in the section on motion correction, the shift key can be used to activate the ellipsis mode where an interactive viewer opens and parameters can be changed.
+After selecting the RoI set, we can now extract the signals. Select **`Process`** &#8594; **`Signal Extraction`** &#8594; **`Extract Signals`** (again, with the session selected). As we discussed in the section on motion correction, use **`Mode`** &#8594; **`Preview (Shift)`** or press Shift once before opening the signal-extraction menu to open the interactive viewer where parameters can be changed.
 
 ### Compute Delta F over F
 [(Back to contents)](#two-photon-data-processing-with-nansen)
-To compute Delta F over F, select **`Process`** &#8594; **`Signal Extraction`** &#8594; **`Compute Delta F over F`** from the menu (with the session selected). Again, use `h` or `shift` if you want to learn more obout the available options or explore the parameters. In the interactive view, you can select individual rois and change the parameters to see how that will influence the result.
+To compute Delta F over F, select **`Process`** &#8594; **`Signal Extraction`** &#8594; **`Compute Delta F over F`** from the menu (with the session selected). Again, use Help mode (`h`) or Preview mode (Shift) if you want to learn more about the available options or explore the parameters. In the interactive view, you can select individual rois and change the parameters to see how that will influence the result.
 
 ![9-dff](https://github.com/user-attachments/assets/3f0a93fb-2fec-4c6b-8231-2c5e1ba2e6c7)
 

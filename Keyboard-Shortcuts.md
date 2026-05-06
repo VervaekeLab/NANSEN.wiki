@@ -12,14 +12,18 @@
 * **w** : Send selected session objects to workspace
 
 ### Menu options (session methods):
-There are different modes available for each of the [session methods in the menus](https://github.com/VervaekeLab/NANSEN/wiki/Basic-Concepts). To activate a mode, first open the menu, and then press and hold one of the keys in the list below. When the key is pressed, a symbol should appear next to the name of the method. For example, when pressing and holding the shift button, an ellipsis (...) should appear next to each session method in the menu. The following modes are currently available:
+There are different modes available for each of the [session methods in the menus](https://github.com/VervaekeLab/NANSEN/wiki/Basic-Concepts). To activate a mode, select it from the **Mode** menu or press one of the keys in the list below before opening the session-method menu. Modes are sticky: pressing a shortcut once activates the mode, and pressing the same shortcut again or pressing Escape returns to default mode. After selecting a session method, NANSEN also returns to default mode.
 
-* **shift** : Open the options for that session method - Example: [NoRMcorre](https://github.com/VervaekeLab/NANSEN/wiki/Options-Editor-(NoRMCorre))
+When a mode is active, a symbol appears next to each session method. For example, Preview mode adds an ellipsis (...) next to each session method in the menu. The following modes are currently available:
+
+* **shift** : Open the options for that session method - Example: [NoRMCorre](https://github.com/VervaekeLab/NANSEN/wiki/Options-Editor-(NoRMCorre))
 * **q** : Add the method to the task processor [q]ueue
 * **e** : Open (and [e]dit) the m-file for the session method
+* **r** : Restart a previously run session method
 * **h** : Open a help dialog with description/help for the session method
+* **escape** : Return to default mode
 
-Note: These modes are not working when using nansen through a remote connection, like teamviewer.
+Note: On MATLAB R2025a or later, keyboard shortcuts do not work if a menu is already open. Close the menu and activate the mode first, or use the **Mode** menu. The **Mode** menu is also useful when keyboard shortcuts are unavailable, for example when using NANSEN through a remote connection like TeamViewer.
 
 ## Imviewer
 * **q** : Activate/deactivate mouse tool for zooming in

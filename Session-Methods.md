@@ -6,13 +6,11 @@ NANSEN comes with a set of builtin session methods, but you can also create your
 
 ### Interactively changing parameters for session methods
 
-When selecting a session method, there are different modes available for how to run the session method. As described in the [Keyboard Shortcuts](https://github.com/VervaekeLab/NANSEN/wiki/Keyboard-Shortcuts#menu-options-session-methods) page, holding down the shift key while selecting items from the session methods menus will activate a mode for editing the parameters of that method.
+When selecting a session method, there are different modes available for how to run it. As described in the [Keyboard Shortcuts](https://github.com/VervaekeLab/NANSEN/wiki/Keyboard-Shortcuts#menu-options-session-methods) page, use the **Mode** menu or press Shift once before opening the session-method menu to activate the mode for editing that method's parameters.
 
-In the image below, the ellipsis symbol (appears when holding down shift) indicates that when pressing the methods, a window will open where you can edit the parameters for the Flow Registration method.
+In the image below, the ellipsis symbol indicates that Preview mode is active. Selecting the method will open a window where you can edit the parameters for the Flow Registration method.
 
 <img width="1293" alt="Nansen_wiki_session_methods_edit_parameters" src="https://github.com/VervaekeLab/NANSEN/assets/17237719/ba2129d1-107c-4e04-8e29-e63f2ea045a8">
-
-
 
 
 
